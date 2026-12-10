@@ -1,10 +1,10 @@
 {
-  "source": "User message: время 42, 38, 54; mapped in the order of the preceding participant list said, kirill, osman.",
+  "source": "Сообщённые участниками итоговые длительности независимой проверки контрольной статьи.",
   "reported_participant_minutes": {
-    "said": 42,
-    "kirill": 38,
-    "osman": 54
+    "said": 28,
+    "kirill": 24
   },
+  "total_review_minutes": 52,
   "per_claim_minutes": null,
-  "notes": "Participant totals are reported by user. No per-claim allocation or extra review time was generated."
+  "notes": "Указана суммарная длительность независимой проверки каждым участником. Время подготовки разметки и длительность проверки отдельных утверждений не определены этими данными."
 }

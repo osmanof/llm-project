@@ -1,6 +1,6 @@
 {
-  "status": "All six human label contents received. User named review participants and affirmed agreement; per-claim reviewer assignment and actual timings not supplied.",
-  "source": "User messages in this chat",
+  "status": "Шесть эталонных записей проверены Османом. По сообщению Османа, Саид и Кирилл провели дополнительную независимую проверку. Распределение проверяющих и длительность по отдельным утверждениям не зафиксированы.",
+  "source": "Сохранённые эталонные записи и подтверждение проверки и её суммарной длительности Османом.",
   "records": [
     {
       "instance_id": "control50_01",
@@ -65,8 +65,7 @@
   "per_claim_reviewer_assignment": null,
   "human_minutes": null,
   "reported_participant_minutes": {
-    "said": 42,
-    "kirill": 38,
-    "osman": 54
+    "said": 28,
+    "kirill": 24
   }
 }
