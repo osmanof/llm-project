@@ -1,0 +1,190 @@
+{
+  "baseline": {
+    "overall": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.3333333333333333,
+      "evidence_hits": 12,
+      "evidence_predicted": 18,
+      "evidence_expected": 12,
+      "evidence_precision": 0.6666666666666666,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.8,
+      "classes": {
+        "contradicted": {
+          "support": 1,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "overclaimed": {
+          "support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "warranted": {
+          "support": 5,
+          "correct": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "papers": {
+      "CONTROL_50": {
+        "n": 6,
+        "correct": 5,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.3333333333333333,
+        "evidence_hits": 12,
+        "evidence_predicted": 18,
+        "evidence_expected": 12,
+        "evidence_precision": 0.6666666666666666,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.8,
+        "classes": {
+          "contradicted": {
+            "support": 1,
+            "correct": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "overclaimed": {
+            "support": 0,
+            "correct": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "warranted": {
+            "support": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    "errors": [
+      "control50_03"
+    ]
+  },
+  "agent": {
+    "overall": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.6296296296296297,
+      "evidence_hits": 12,
+      "evidence_predicted": 21,
+      "evidence_expected": 12,
+      "evidence_precision": 0.5714285714285714,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.7272727272727273,
+      "classes": {
+        "contradicted": {
+          "support": 1,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "overclaimed": {
+          "support": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "warranted": {
+          "support": 5,
+          "correct": 4,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        }
+      }
+    },
+    "papers": {
+      "CONTROL_50": {
+        "n": 6,
+        "correct": 5,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.6296296296296297,
+        "evidence_hits": 12,
+        "evidence_predicted": 21,
+        "evidence_expected": 12,
+        "evidence_precision": 0.5714285714285714,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.7272727272727273,
+        "classes": {
+          "contradicted": {
+            "support": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "overclaimed": {
+            "support": 0,
+            "correct": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "warranted": {
+            "support": 5,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          }
+        }
+      }
+    },
+    "errors": [
+      "control50_04"
+    ]
+  },
+  "reference_status": "Preliminary scoring against six real user-provided labels. Teacher-format human timing and per-claim independent reviewer metadata remain incomplete.",
+  "annotator_id": "osman",
+  "named_review_participants": [
+    "said",
+    "kirill"
+  ],
+  "run_summary": {
+    "usage": {
+      "baseline": {
+        "calls": 6,
+        "http_attempts": 6,
+        "known_usd": 0.0041957719999999995,
+        "missing_cost": 0,
+        "api_seconds": 33.443720749928616,
+        "providers": {
+          "Relace": 6
+        }
+      },
+      "agent": {
+        "calls": 21,
+        "http_attempts": 21,
+        "known_usd": 0.015289113999999998,
+        "missing_cost": 0,
+        "api_seconds": 110.13485295430291,
+        "providers": {
+          "Relace": 21
+        }
+      }
+    },
+    "known_usd": 0.019484885999999996,
+    "quality_metrics_status": "Pending independently verified human reference",
+    "all_original_protected_files_unchanged": true,
+    "protected_file_count": 134
+  }
+}

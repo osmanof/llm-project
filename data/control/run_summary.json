@@ -1,0 +1,28 @@
+{
+  "usage": {
+    "baseline": {
+      "calls": 6,
+      "http_attempts": 6,
+      "known_usd": 0.0041957719999999995,
+      "missing_cost": 0,
+      "api_seconds": 33.443720749928616,
+      "providers": {
+        "Relace": 6
+      }
+    },
+    "agent": {
+      "calls": 21,
+      "http_attempts": 21,
+      "known_usd": 0.015289113999999998,
+      "missing_cost": 0,
+      "api_seconds": 110.13485295430291,
+      "providers": {
+        "Relace": 21
+      }
+    }
+  },
+  "known_usd": 0.019484885999999996,
+  "quality_metrics_status": "Pending independently verified human reference",
+  "all_original_protected_files_unchanged": true,
+  "protected_file_count": 134
+}

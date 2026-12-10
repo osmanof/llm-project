@@ -1,0 +1,3 @@
+{"method": "baseline", "started_unix": 1796932995.015927, "finished_unix": 1796933028.520519, "wall_seconds": 33.50459289550781, "completed": 6}
+{"method": "agent", "started_unix": 1796933028.5207338, "finished_unix": 1796933084.1870341, "wall_seconds": 55.66630029678345, "completed": 2}
+{"method": "agent", "started_unix": 1796933095.2694132, "finished_unix": 1796933158.095319, "wall_seconds": 62.82590579986572, "completed": 6}

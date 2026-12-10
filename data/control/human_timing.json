@@ -1,0 +1,10 @@
+{
+  "source": "User message: время 42, 38, 54; mapped in the order of the preceding participant list said, kirill, osman.",
+  "reported_participant_minutes": {
+    "said": 42,
+    "kirill": 38,
+    "osman": 54
+  },
+  "per_claim_minutes": null,
+  "notes": "Participant totals are reported by user. No per-claim allocation or extra review time was generated."
+}

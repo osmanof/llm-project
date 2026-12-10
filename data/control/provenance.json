@@ -1,0 +1,103 @@
+{
+  "teacher_list_entry": {
+    "ID": "50",
+    "priority": "P1",
+    "title": "Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs",
+    "year_venue": "2025 — EMNLP",
+    "domain_evidence": "LLM evaluation / prompt sensitivity — systematic prompt-form variation with benchmark/model comparisons that separate true instability from evaluation artifacts.",
+    "official_source": "https://aclanthology.org/2025.emnlp-main.1006/"
+  },
+  "teacher_list_url": "https://docs.google.com/spreadsheets/d/1wZ6Q3-pDKXVAfmEyQ-QRANzLvHAuafJGuNlCPaq-bO4/edit?usp=sharing",
+  "source_pdf": "articles/50.pdf (previously present locally, not used in recorded baseline/agent experiments)",
+  "source_pdf_url": "https://aclanthology.org/2025.emnlp-main.1006.pdf",
+  "license": "CC BY 4.0",
+  "pdf_sha256": "4319e91f1bcb8788207428e410915791e71d29b202f99394dae293cdeda495ed",
+  "paper_json_sha256": "d1b3b4f63c653efc9f6954fc09eae99c1c507d3b1ffff695c9d3092a47edc8a1",
+  "inputs_sha256": "5f50c56e2956d23455acfbafbbb746f0d3daa4f33e2c938edc1076cb3b16ef09",
+  "extraction": "pypdf 6.21.4 default extraction; NFKC; removed printed page counters; all remaining extracted text retained",
+  "coverage": [
+    {
+      "pdf_page": 1,
+      "printed_page": 19889,
+      "blocks": 4,
+      "extracted_characters": 4252,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": 19890,
+      "blocks": 7,
+      "extracted_characters": 4337,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": 19891,
+      "blocks": 7,
+      "extracted_characters": 4368,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": 19892,
+      "blocks": 7,
+      "extracted_characters": 3836,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": 19893,
+      "blocks": 10,
+      "extracted_characters": 4318,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": 19894,
+      "blocks": 5,
+      "extracted_characters": 4757,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": 19895,
+      "blocks": 4,
+      "extracted_characters": 4642,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": 19896,
+      "blocks": 3,
+      "extracted_characters": 3525,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": 19897,
+      "blocks": 3,
+      "extracted_characters": 3352,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": 19898,
+      "blocks": 7,
+      "extracted_characters": 4184,
+      "all_extracted_text_retained": true
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": 19899,
+      "blocks": 6,
+      "extracted_characters": 1478,
+      "all_extracted_text_retained": true
+    }
+  ],
+  "limitations": [
+    "Plots are represented by extracted textual labels and complete captions. Numerical bar heights and graphical geometry are only available in original PDF; no values have been invented.",
+    "Original PDF wraps, split words and cross-page paragraphs are preserved.",
+    "All tables, references, appendices and embedded prompt examples are included."
+  ],
+  "human_reference": "Pending real manual annotation and independent review."
+}

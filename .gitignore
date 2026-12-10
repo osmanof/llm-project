@@ -41,3 +41,6 @@ dist/
 *.key
 *.pem
 /openrouter
+
+# Auxiliary experiment excluded from submission
+data/control/excluded_fasttext/
