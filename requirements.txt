@@ -1,0 +1,9 @@
+# Tested on Python 3.11.9. Embedding weights are pinned in src/agent.py.
+requests==2.34.2
+python-dotenv==1.2.4
+jsonschema==4.26.0
+numpy==2.4.6
+rank-bm25==0.2.2
+sentence-transformers==5.7.0
+torch==2.15.0
+transformers==5.27.0

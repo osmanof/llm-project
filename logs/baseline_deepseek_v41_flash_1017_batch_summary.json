@@ -1,0 +1,12 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "requests": 23,
+  "successful_claims": 18,
+  "failed_claims": [],
+  "cost_usd": 0.010853947000000001,
+  "unknown_costs": 0,
+  "cost_sources": [
+    "api_usage_cost"
+  ],
+  "retry_max_tokens": 16384
+}

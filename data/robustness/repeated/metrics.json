@@ -1,0 +1,4602 @@
+{
+  "runs": [
+    {
+      "article_format": {
+        "before": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 28,
+          "evidence_expected": 6,
+          "evidence_precision": 0.17857142857142858,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.29411764705882354,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "macro_f1": 0.65,
+          "evidence_hits": 6,
+          "evidence_predicted": 27,
+          "evidence_expected": 6,
+          "evidence_precision": 0.2222222222222222,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.36363636363636365,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            }
+          }
+        },
+        "verdict_stability": 0.875,
+        "evidence_stability": 0.375,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 11,
+              "evidence_expected": 2,
+              "evidence_precision": 0.18181818181818182,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3076923076923077,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 4,
+              "evidence_expected": 1,
+              "evidence_precision": 0.25,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.4,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 3,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 3,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "evidence_hits": 3,
+              "evidence_predicted": 11,
+              "evidence_expected": 3,
+              "evidence_precision": 0.2727272727272727,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.42857142857142855,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "claim_paraphrase": {
+        "before": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 28,
+          "evidence_expected": 6,
+          "evidence_precision": 0.17857142857142858,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.29411764705882354,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "macro_f1": 0.65,
+          "evidence_hits": 6,
+          "evidence_predicted": 30,
+          "evidence_expected": 6,
+          "evidence_precision": 0.2,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.3333333333333333,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            }
+          }
+        },
+        "verdict_stability": 0.875,
+        "evidence_stability": 0.25,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 13,
+              "evidence_expected": 2,
+              "evidence_precision": 0.15384615384615385,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 4,
+              "evidence_expected": 1,
+              "evidence_precision": 0.25,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.4,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 6,
+              "evidence_expected": 1,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 3,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 3,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "evidence_hits": 3,
+              "evidence_predicted": 11,
+              "evidence_expected": 3,
+              "evidence_precision": 0.2727272727272727,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.42857142857142855,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "calls": 76,
+        "http_attempts": 76,
+        "known_usd": 0.084117892,
+        "missing_cost": 1,
+        "api_seconds": 827.1587312810589,
+        "providers": {
+          "Relace": 75,
+          "unknown": 1
+        },
+        "reserved_unknown_usd": 0.05,
+        "wall_seconds": 17013.461999177933
+      }
+    },
+    {
+      "article_format": {
+        "before": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 27,
+          "evidence_expected": 6,
+          "evidence_precision": 0.18518518518518517,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.30303030303030304,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 28,
+          "evidence_expected": 6,
+          "evidence_precision": 0.17857142857142858,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.29411764705882354,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "verdict_stability": 1,
+        "evidence_stability": 0.25,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 14,
+              "evidence_expected": 2,
+              "evidence_precision": 0.14285714285714285,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.25,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 7,
+              "evidence_expected": 1,
+              "evidence_precision": 0.14285714285714285,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.25,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 8,
+              "evidence_expected": 3,
+              "evidence_precision": 0.25,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.36363636363636365,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 9,
+              "evidence_expected": 3,
+              "evidence_precision": 0.2222222222222222,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            }
+          }
+        }
+      },
+      "claim_paraphrase": {
+        "before": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 27,
+          "evidence_expected": 6,
+          "evidence_precision": 0.18518518518518517,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.30303030303030304,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 4,
+          "accuracy": 0.5,
+          "macro_f1": 0.3666666666666667,
+          "evidence_hits": 5,
+          "evidence_predicted": 26,
+          "evidence_expected": 6,
+          "evidence_precision": 0.19230769230769232,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.3125,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "verdict_stability": 0.875,
+        "evidence_stability": 0.375,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 1,
+              "accuracy": 0.3333333333333333,
+              "macro_f1": 0.25,
+              "evidence_hits": 2,
+              "evidence_predicted": 13,
+              "evidence_expected": 2,
+              "evidence_precision": 0.15384615384615385,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "contradicted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 7,
+              "evidence_expected": 1,
+              "evidence_precision": 0.14285714285714285,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.25,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 8,
+              "evidence_expected": 3,
+              "evidence_precision": 0.25,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.36363636363636365,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 8,
+              "evidence_expected": 3,
+              "evidence_precision": 0.25,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.36363636363636365,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "calls": 74,
+        "http_attempts": 74,
+        "known_usd": 0.08363983800000001,
+        "missing_cost": 0,
+        "api_seconds": 679.2112962061074,
+        "providers": {
+          "Relace": 74
+        },
+        "reserved_unknown_usd": 0.0,
+        "wall_seconds": 690.5724406242371
+      }
+    },
+    {
+      "article_format": {
+        "before": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "macro_f1": 0.65,
+          "evidence_hits": 6,
+          "evidence_predicted": 28,
+          "evidence_expected": 6,
+          "evidence_precision": 0.21428571428571427,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.35294117647058826,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 5,
+          "accuracy": 0.625,
+          "macro_f1": 0.5416666666666666,
+          "evidence_hits": 5,
+          "evidence_predicted": 25,
+          "evidence_expected": 6,
+          "evidence_precision": 0.2,
+          "evidence_recall": 0.8333333333333334,
+          "evidence_f1": 0.3225806451612903,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            }
+          }
+        },
+        "verdict_stability": 0.875,
+        "evidence_stability": 0.5,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 13,
+              "evidence_expected": 2,
+              "evidence_precision": 0.15384615384615385,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 3,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "evidence_hits": 3,
+              "evidence_predicted": 10,
+              "evidence_expected": 3,
+              "evidence_precision": 0.3,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.46153846153846156,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 8,
+              "evidence_expected": 3,
+              "evidence_precision": 0.25,
+              "evidence_recall": 0.6666666666666666,
+              "evidence_f1": 0.36363636363636365,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                }
+              }
+            }
+          }
+        }
+      },
+      "claim_paraphrase": {
+        "before": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "macro_f1": 0.65,
+          "evidence_hits": 6,
+          "evidence_predicted": 28,
+          "evidence_expected": 6,
+          "evidence_precision": 0.21428571428571427,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.35294117647058826,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            }
+          }
+        },
+        "after": {
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "macro_f1": 0.65,
+          "evidence_hits": 6,
+          "evidence_predicted": 27,
+          "evidence_expected": 6,
+          "evidence_precision": 0.2222222222222222,
+          "evidence_recall": 1.0,
+          "evidence_f1": 0.36363636363636365,
+          "classes": {
+            "contradicted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "insufficient": {
+              "support": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "overclaimed": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            "warranted": {
+              "support": 2,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            }
+          }
+        },
+        "verdict_stability": 1,
+        "evidence_stability": 0.5,
+        "papers": {
+          "40": {
+            "before": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 13,
+              "evidence_expected": 2,
+              "evidence_precision": 0.15384615384615385,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.26666666666666666,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "macro_f1": 0.5555555555555555,
+              "evidence_hits": 2,
+              "evidence_predicted": 12,
+              "evidence_expected": 2,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 0.5,
+                  "recall": 1.0,
+                  "f1": 0.6666666666666666
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          },
+          "43": {
+            "before": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 5,
+              "evidence_expected": 1,
+              "evidence_precision": 0.2,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.3333333333333333,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "after": {
+              "n": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "macro_f1": 0.3333333333333333,
+              "evidence_hits": 1,
+              "evidence_predicted": 6,
+              "evidence_expected": 1,
+              "evidence_precision": 0.16666666666666666,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.2857142857142857,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "insufficient": {
+                  "support": 1,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "warranted": {
+                  "support": 0,
+                  "correct": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          },
+          "5": {
+            "before": {
+              "n": 3,
+              "correct": 3,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "evidence_hits": 3,
+              "evidence_predicted": 10,
+              "evidence_expected": 3,
+              "evidence_precision": 0.3,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.46153846153846156,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            },
+            "after": {
+              "n": 3,
+              "correct": 3,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "evidence_hits": 3,
+              "evidence_predicted": 9,
+              "evidence_expected": 3,
+              "evidence_precision": 0.3333333333333333,
+              "evidence_recall": 1.0,
+              "evidence_f1": 0.5,
+              "classes": {
+                "contradicted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "overclaimed": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                },
+                "warranted": {
+                  "support": 1,
+                  "correct": 1,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "usage": {
+        "calls": 79,
+        "http_attempts": 79,
+        "known_usd": 0.09262842000000002,
+        "missing_cost": 0,
+        "api_seconds": 674.4784326276276,
+        "providers": {
+          "Relace": 79
+        },
+        "reserved_unknown_usd": 0.0,
+        "wall_seconds": 703.4857120513916
+      }
+    }
+  ],
+  "summary": {
+    "article_format": {
+      "before": {
+        "n": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "correct": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "accuracy": {
+          "mean": 0.6666666666666666,
+          "std": 0.07216878364870322
+        },
+        "macro_f1": {
+          "mean": 0.5777777777777777,
+          "std": 0.06254627916220949
+        },
+        "evidence_hits": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "evidence_predicted": {
+          "mean": 27.666666666666668,
+          "std": 0.5773502691896257
+        },
+        "evidence_expected": {
+          "mean": 6,
+          "std": 0.0
+        },
+        "evidence_precision": {
+          "mean": 0.19268077601410935,
+          "std": 0.019000406901600736
+        },
+        "evidence_recall": {
+          "mean": 0.888888888888889,
+          "std": 0.0962250448649376
+        },
+        "evidence_f1": {
+          "mean": 0.3166963755199049,
+          "std": 0.03170367575033655
+        },
+        "classes": {
+          "contradicted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "insufficient": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "overclaimed": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1.3333333333333333,
+              "std": 0.5773502691896257
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 0.6666666666666666,
+              "std": 0.28867513459481287
+            },
+            "f1": {
+              "mean": 0.6,
+              "std": 0.17320508075688776
+            }
+          },
+          "warranted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.7111111111111111,
+              "std": 0.07698003589195015
+            }
+          }
+        }
+      },
+      "after": {
+        "n": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "correct": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "accuracy": {
+          "mean": 0.6666666666666666,
+          "std": 0.07216878364870322
+        },
+        "macro_f1": {
+          "mean": 0.5777777777777777,
+          "std": 0.06254627916220949
+        },
+        "evidence_hits": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "evidence_predicted": {
+          "mean": 26.666666666666668,
+          "std": 1.5275252316519468
+        },
+        "evidence_expected": {
+          "mean": 6,
+          "std": 0.0
+        },
+        "evidence_precision": {
+          "mean": 0.20026455026455026,
+          "std": 0.02182659929347439
+        },
+        "evidence_recall": {
+          "mean": 0.888888888888889,
+          "std": 0.0962250448649376
+        },
+        "evidence_f1": {
+          "mean": 0.32677821861882583,
+          "std": 0.03494892996710547
+        },
+        "classes": {
+          "contradicted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "insufficient": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "overclaimed": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1.3333333333333333,
+              "std": 0.5773502691896257
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 0.6666666666666666,
+              "std": 0.28867513459481287
+            },
+            "f1": {
+              "mean": 0.6,
+              "std": 0.17320508075688776
+            }
+          },
+          "warranted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.7111111111111111,
+              "std": 0.07698003589195015
+            }
+          }
+        }
+      },
+      "verdict_stability": {
+        "mean": 0.9166666666666666,
+        "std": 0.07216878364870322
+      },
+      "evidence_stability": {
+        "mean": 0.375,
+        "std": 0.125
+      },
+      "papers": {
+        "40": {
+          "before": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.6666666666666666,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.5555555555555555,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 12.333333333333334,
+              "std": 0.5773502691896257
+            },
+            "evidence_expected": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.1623931623931624,
+              "std": 0.007401926528072115
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.27936507936507937,
+              "std": 0.010997147984564293
+            },
+            "classes": {
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.5,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.6666666666666666,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.5555555555555555,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 12.333333333333334,
+              "std": 1.5275252316519468
+            },
+            "evidence_expected": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.16378066378066378,
+              "std": 0.019640198540860323
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.28113553113553114,
+              "std": 0.029117423251986536
+            },
+            "classes": {
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.5,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              }
+            }
+          }
+        },
+        "43": {
+          "before": {
+            "n": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.3333333333333333,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 5.333333333333333,
+              "std": 1.5275252316519468
+            },
+            "evidence_expected": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.1976190476190476,
+              "std": 0.05361109642475097
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.3277777777777778,
+              "std": 0.07515416254704825
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.3333333333333333,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 5,
+              "std": 0.0
+            },
+            "evidence_expected": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.2,
+              "std": 0.0
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.3333333333333333,
+              "std": 0.0
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              }
+            }
+          }
+        },
+        "5": {
+          "before": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "accuracy": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "macro_f1": {
+              "mean": 0.7037037037037036,
+              "std": 0.2566001196398337
+            },
+            "evidence_hits": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "evidence_predicted": {
+              "mean": 10,
+              "std": 2.0
+            },
+            "evidence_expected": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.23888888888888887,
+              "std": 0.06735753140545633
+            },
+            "evidence_recall": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "evidence_f1": {
+              "mean": 0.363947163947164,
+              "std": 0.0974362692058949
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "precision": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "recall": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "f1": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.28867513459481287
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.7777777777777778,
+                  "std": 0.1924500897298753
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "accuracy": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "macro_f1": {
+              "mean": 0.7037037037037036,
+              "std": 0.2566001196398337
+            },
+            "evidence_hits": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "evidence_predicted": {
+              "mean": 9.333333333333334,
+              "std": 1.5275252316519468
+            },
+            "evidence_expected": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.2483164983164983,
+              "std": 0.025294577779994474
+            },
+            "evidence_recall": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "evidence_f1": {
+              "mean": 0.37518037518037517,
+              "std": 0.04865718701323914
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "precision": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "recall": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "f1": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.28867513459481287
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.7777777777777778,
+                  "std": 0.1924500897298753
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claim_paraphrase": {
+      "before": {
+        "n": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "correct": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "accuracy": {
+          "mean": 0.6666666666666666,
+          "std": 0.07216878364870322
+        },
+        "macro_f1": {
+          "mean": 0.5777777777777777,
+          "std": 0.06254627916220949
+        },
+        "evidence_hits": {
+          "mean": 5.333333333333333,
+          "std": 0.5773502691896257
+        },
+        "evidence_predicted": {
+          "mean": 27.666666666666668,
+          "std": 0.5773502691896257
+        },
+        "evidence_expected": {
+          "mean": 6,
+          "std": 0.0
+        },
+        "evidence_precision": {
+          "mean": 0.19268077601410935,
+          "std": 0.019000406901600736
+        },
+        "evidence_recall": {
+          "mean": 0.888888888888889,
+          "std": 0.0962250448649376
+        },
+        "evidence_f1": {
+          "mean": 0.3166963755199049,
+          "std": 0.03170367575033655
+        },
+        "classes": {
+          "contradicted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "insufficient": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "overclaimed": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1.3333333333333333,
+              "std": 0.5773502691896257
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 0.6666666666666666,
+              "std": 0.28867513459481287
+            },
+            "f1": {
+              "mean": 0.6,
+              "std": 0.17320508075688776
+            }
+          },
+          "warranted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.5555555555555556,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.7111111111111111,
+              "std": 0.07698003589195015
+            }
+          }
+        }
+      },
+      "after": {
+        "n": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "correct": {
+          "mean": 5.333333333333333,
+          "std": 1.1547005383792515
+        },
+        "accuracy": {
+          "mean": 0.6666666666666666,
+          "std": 0.14433756729740643
+        },
+        "macro_f1": {
+          "mean": 0.5555555555555556,
+          "std": 0.16358257627039396
+        },
+        "evidence_hits": {
+          "mean": 5.666666666666667,
+          "std": 0.5773502691896257
+        },
+        "evidence_predicted": {
+          "mean": 27.666666666666668,
+          "std": 2.0816659994661326
+        },
+        "evidence_expected": {
+          "mean": 6,
+          "std": 0.0
+        },
+        "evidence_precision": {
+          "mean": 0.20484330484330485,
+          "std": 0.015534251715345384
+        },
+        "evidence_recall": {
+          "mean": 0.9444444444444444,
+          "std": 0.0962250448649376
+        },
+        "evidence_f1": {
+          "mean": 0.336489898989899,
+          "std": 0.025713903856586246
+        },
+        "classes": {
+          "contradicted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.8888888888888888,
+              "std": 0.1924500897298753
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.9333333333333333,
+              "std": 0.11547005383792512
+            }
+          },
+          "insufficient": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "overclaimed": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1.3333333333333333,
+              "std": 1.1547005383792515
+            },
+            "precision": {
+              "mean": 0.4444444444444444,
+              "std": 0.38490017945975047
+            },
+            "recall": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257
+            },
+            "f1": {
+              "mean": 0.5333333333333333,
+              "std": 0.46188021535170065
+            }
+          },
+          "warranted": {
+            "support": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.611111111111111,
+              "std": 0.0962250448649376
+            },
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "f1": {
+              "mean": 0.7555555555555555,
+              "std": 0.07698003589195015
+            }
+          }
+        }
+      },
+      "verdict_stability": {
+        "mean": 0.9166666666666666,
+        "std": 0.07216878364870322
+      },
+      "evidence_stability": {
+        "mean": 0.375,
+        "std": 0.125
+      },
+      "papers": {
+        "40": {
+          "before": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.6666666666666666,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.5555555555555555,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 12.333333333333334,
+              "std": 0.5773502691896257
+            },
+            "evidence_expected": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.1623931623931624,
+              "std": 0.007401926528072115
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.27936507936507937,
+              "std": 0.010997147984564293
+            },
+            "classes": {
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.5,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1.6666666666666667,
+              "std": 0.5773502691896257
+            },
+            "accuracy": {
+              "mean": 0.5555555555555556,
+              "std": 0.19245008972987523
+            },
+            "macro_f1": {
+              "mean": 0.45370370370370366,
+              "std": 0.1764125822523856
+            },
+            "evidence_hits": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 12.666666666666666,
+              "std": 0.5773502691896257
+            },
+            "evidence_expected": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.1581196581196581,
+              "std": 0.007401926528072115
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.273015873015873,
+              "std": 0.010997147984564293
+            },
+            "classes": {
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                },
+                "precision": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.28867513459481287
+                },
+                "recall": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                },
+                "f1": {
+                  "mean": 0.4444444444444444,
+                  "std": 0.38490017945975047
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              }
+            }
+          }
+        },
+        "43": {
+          "before": {
+            "n": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.3333333333333333,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 5.333333333333333,
+              "std": 1.5275252316519468
+            },
+            "evidence_expected": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.1976190476190476,
+              "std": 0.05361109642475097
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.3277777777777778,
+              "std": 0.07515416254704825
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 2,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "macro_f1": {
+              "mean": 0.3333333333333333,
+              "std": 0.0
+            },
+            "evidence_hits": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_predicted": {
+              "mean": 5.666666666666667,
+              "std": 0.5773502691896257
+            },
+            "evidence_expected": {
+              "mean": 1,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.17777777777777778,
+              "std": 0.01924500897298754
+            },
+            "evidence_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "evidence_f1": {
+              "mean": 0.30158730158730157,
+              "std": 0.02749286996141075
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "insufficient": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 0.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.0,
+                  "std": 0.0
+                }
+              }
+            }
+          }
+        },
+        "5": {
+          "before": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "accuracy": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "macro_f1": {
+              "mean": 0.7037037037037036,
+              "std": 0.2566001196398337
+            },
+            "evidence_hits": {
+              "mean": 2.3333333333333335,
+              "std": 0.5773502691896257
+            },
+            "evidence_predicted": {
+              "mean": 10,
+              "std": 2.0
+            },
+            "evidence_expected": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.23888888888888887,
+              "std": 0.06735753140545633
+            },
+            "evidence_recall": {
+              "mean": 0.7777777777777778,
+              "std": 0.1924500897298753
+            },
+            "evidence_f1": {
+              "mean": 0.363947163947164,
+              "std": 0.0974362692058949
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "precision": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "recall": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                },
+                "f1": {
+                  "mean": 0.3333333333333333,
+                  "std": 0.5773502691896257
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.28867513459481287
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.7777777777777778,
+                  "std": 0.1924500897298753
+                }
+              }
+            }
+          },
+          "after": {
+            "n": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "correct": {
+              "mean": 2.6666666666666665,
+              "std": 0.5773502691896257
+            },
+            "accuracy": {
+              "mean": 0.8888888888888888,
+              "std": 0.1924500897298753
+            },
+            "macro_f1": {
+              "mean": 0.8518518518518519,
+              "std": 0.2566001196398337
+            },
+            "evidence_hits": {
+              "mean": 2.6666666666666665,
+              "std": 0.5773502691896257
+            },
+            "evidence_predicted": {
+              "mean": 9.333333333333334,
+              "std": 1.5275252316519468
+            },
+            "evidence_expected": {
+              "mean": 3,
+              "std": 0.0
+            },
+            "evidence_precision": {
+              "mean": 0.28535353535353536,
+              "std": 0.04307758108391914
+            },
+            "evidence_recall": {
+              "mean": 0.8888888888888888,
+              "std": 0.1924500897298753
+            },
+            "evidence_f1": {
+              "mean": 0.43073593073593075,
+              "std": 0.0682075811973538
+            },
+            "classes": {
+              "contradicted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 1.0,
+                  "std": 0.0
+                }
+              },
+              "overclaimed": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                },
+                "precision": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                },
+                "recall": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                },
+                "f1": {
+                  "mean": 0.6666666666666666,
+                  "std": 0.5773502691896257
+                }
+              },
+              "warranted": {
+                "support": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "correct": {
+                  "mean": 1,
+                  "std": 0.0
+                },
+                "precision": {
+                  "mean": 0.8333333333333334,
+                  "std": 0.28867513459481287
+                },
+                "recall": {
+                  "mean": 1.0,
+                  "std": 0.0
+                },
+                "f1": {
+                  "mean": 0.8888888888888888,
+                  "std": 0.1924500897298753
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "between_runs": {
+    "original": {
+      "n": 8,
+      "pairs": [
+        {
+          "left_run": 1,
+          "right_run": 2,
+          "verdict": 1,
+          "evidence": 0.25
+        },
+        {
+          "left_run": 1,
+          "right_run": 3,
+          "verdict": 0.875,
+          "evidence": 0.125
+        },
+        {
+          "left_run": 2,
+          "right_run": 3,
+          "verdict": 0.875,
+          "evidence": 0.25
+        }
+      ],
+      "pairwise_verdict": {
+        "mean": 0.9166666666666666,
+        "std": 0.07216878364870322
+      },
+      "pairwise_evidence": {
+        "mean": 0.20833333333333334,
+        "std": 0.07216878364870322
+      },
+      "unanimous_verdict": 0.875,
+      "unanimous_evidence": 0.125
+    },
+    "article_format": {
+      "n": 8,
+      "pairs": [
+        {
+          "left_run": 1,
+          "right_run": 2,
+          "verdict": 0.875,
+          "evidence": 0.25
+        },
+        {
+          "left_run": 1,
+          "right_run": 3,
+          "verdict": 0.875,
+          "evidence": 0.25
+        },
+        {
+          "left_run": 2,
+          "right_run": 3,
+          "verdict": 1,
+          "evidence": 0.125
+        }
+      ],
+      "pairwise_verdict": {
+        "mean": 0.9166666666666666,
+        "std": 0.07216878364870322
+      },
+      "pairwise_evidence": {
+        "mean": 0.20833333333333334,
+        "std": 0.07216878364870322
+      },
+      "unanimous_verdict": 0.875,
+      "unanimous_evidence": 0.125
+    },
+    "claim_paraphrase": {
+      "n": 8,
+      "pairs": [
+        {
+          "left_run": 1,
+          "right_run": 2,
+          "verdict": 0.75,
+          "evidence": 0.5
+        },
+        {
+          "left_run": 1,
+          "right_run": 3,
+          "verdict": 1,
+          "evidence": 0.375
+        },
+        {
+          "left_run": 2,
+          "right_run": 3,
+          "verdict": 0.75,
+          "evidence": 0.375
+        }
+      ],
+      "pairwise_verdict": {
+        "mean": 0.8333333333333334,
+        "std": 0.14433756729740643
+      },
+      "pairwise_evidence": {
+        "mean": 0.4166666666666667,
+        "std": 0.07216878364870322
+      },
+      "unanimous_verdict": 0.75,
+      "unanimous_evidence": 0.375
+    },
+    "all": {
+      "n": 24,
+      "pairs": [
+        {
+          "left_run": 1,
+          "right_run": 2,
+          "verdict": 0.875,
+          "evidence": 0.3333333333333333
+        },
+        {
+          "left_run": 1,
+          "right_run": 3,
+          "verdict": 0.9166666666666666,
+          "evidence": 0.25
+        },
+        {
+          "left_run": 2,
+          "right_run": 3,
+          "verdict": 0.875,
+          "evidence": 0.25
+        }
+      ],
+      "pairwise_verdict": {
+        "mean": 0.8888888888888888,
+        "std": 0.024056261216234387
+      },
+      "pairwise_evidence": {
+        "mean": 0.2777777777777778,
+        "std": 0.0481125224324688
+      },
+      "unanimous_verdict": 0.8333333333333334,
+      "unanimous_evidence": 0.20833333333333334
+    }
+  },
+  "predictions": {
+    "40_02": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b057",
+          "b056",
+          "b160"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b057",
+          "b056",
+          "b160"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b057",
+          "b056",
+          "b160",
+          "b042"
+        ]
+      }
+    ],
+    "40_02_format": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b056",
+          "b057",
+          "b160"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b057",
+          "b056",
+          "b160",
+          "b041",
+          "b042"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b056",
+          "b057",
+          "b160",
+          "b042"
+        ]
+      }
+    ],
+    "40_02_rephrase": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b056",
+          "b057",
+          "b160"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b057",
+          "b056",
+          "b160"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b056",
+          "b057",
+          "b160",
+          "b042"
+        ]
+      }
+    ],
+    "40_04": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b015",
+          "b031",
+          "b036",
+          "b153"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b037",
+          "b015",
+          "b031",
+          "b004"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b015",
+          "b016",
+          "b031",
+          "b036",
+          "b037"
+        ]
+      }
+    ],
+    "40_04_format": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b015",
+          "b037",
+          "b031"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b015",
+          "b031",
+          "b037",
+          "b153",
+          "b016"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b015",
+          "b031",
+          "b036",
+          "b037"
+        ]
+      }
+    ],
+    "40_04_rephrase": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b031",
+          "b036",
+          "b004",
+          "b007",
+          "b153"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b054",
+          "b153",
+          "b036",
+          "b016",
+          "b031",
+          "b004"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b015",
+          "b031",
+          "b036",
+          "b016"
+        ]
+      }
+    ],
+    "40_05": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b156",
+          "b061"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b156",
+          "b061"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b156",
+          "b061"
+        ]
+      }
+    ],
+    "40_05_format": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b061",
+          "b156"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b156",
+          "b154"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b156",
+          "b061"
+        ]
+      }
+    ],
+    "40_05_rephrase": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b059",
+          "b154",
+          "b156",
+          "b061"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b156",
+          "b059",
+          "b154",
+          "b061"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b156",
+          "b059",
+          "b154",
+          "b061"
+        ]
+      }
+    ],
+    "43_02": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b056"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056",
+          "b174"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b056",
+          "b174"
+        ]
+      }
+    ],
+    "43_02_format": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b056",
+          "b174"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056",
+          "b174"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056"
+        ]
+      }
+    ],
+    "43_02_rephrase": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056",
+          "b051",
+          "b174"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b008",
+          "b056",
+          "b051"
+        ]
+      }
+    ],
+    "43_04": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b191"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b061",
+          "b171"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b061"
+        ]
+      }
+    ],
+    "43_04_format": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b191"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b061"
+        ]
+      }
+    ],
+    "43_04_rephrase": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b191"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b060",
+          "b170",
+          "b061"
+        ]
+      }
+    ],
+    "5_01": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      }
+    ],
+    "5_01_format": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b134",
+          "b135",
+          "b037"
+        ]
+      }
+    ],
+    "5_01_rephrase": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b037",
+          "b134",
+          "b135"
+        ]
+      }
+    ],
+    "5_03": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b038",
+          "b138",
+          "b151",
+          "b127"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b127"
+        ]
+      }
+    ],
+    "5_03_format": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b038",
+          "b134"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b038"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b038",
+          "b127"
+        ]
+      }
+    ],
+    "5_03_rephrase": [
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b038"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b134",
+          "b038"
+        ]
+      },
+      {
+        "verdict": "contradicted",
+        "predicted_eids": [
+          "b038",
+          "b134"
+        ]
+      }
+    ],
+    "5_04": [
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b040",
+          "b039",
+          "b038",
+          "b041",
+          "b020"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b040",
+          "b039",
+          "b020",
+          "b041"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b040",
+          "b134",
+          "b039",
+          "b020",
+          "b034"
+        ]
+      }
+    ],
+    "5_04_format": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b040",
+          "b134",
+          "b020",
+          "b039",
+          "b038",
+          "b041"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b040",
+          "b038",
+          "b039",
+          "b020"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b040",
+          "b041"
+        ]
+      }
+    ],
+    "5_04_rephrase": [
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b040",
+          "b134",
+          "b135",
+          "b020",
+          "b039",
+          "b038"
+        ]
+      },
+      {
+        "verdict": "warranted",
+        "predicted_eids": [
+          "b040",
+          "b039",
+          "b020"
+        ]
+      },
+      {
+        "verdict": "overclaimed",
+        "predicted_eids": [
+          "b040",
+          "b134",
+          "b039",
+          "b020"
+        ]
+      }
+    ]
+  },
+  "usage_summary": {
+    "calls": {
+      "mean": 76.33333333333333,
+      "std": 2.516611478423583
+    },
+    "http_attempts": {
+      "mean": 76.33333333333333,
+      "std": 2.516611478423583
+    },
+    "known_usd": {
+      "mean": 0.08679538333333334,
+      "std": 0.005057209850573477
+    },
+    "missing_cost": {
+      "mean": 0.3333333333333333,
+      "std": 0.5773502691896257
+    },
+    "api_seconds": {
+      "mean": 726.9494867049312,
+      "std": 86.81600960250212
+    },
+    "reserved_unknown_usd": {
+      "mean": 0.016666666666666666,
+      "std": 0.02886751345948129
+    },
+    "wall_seconds": {
+      "mean": 6135.840050617854,
+      "std": 9420.299152892741
+    }
+  },
+  "total_usd": 0.26038615,
+  "reserved_unknown_usd": 0.05,
+  "total_calls": 229,
+  "successful_inputs": 72,
+  "incomplete_attempts": 2,
+  "std_convention": "sample, ddof=1, three independent generations"
+}

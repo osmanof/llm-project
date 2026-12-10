@@ -1,0 +1,11 @@
+{
+  "requests": 18,
+  "failures": [],
+  "cost_usd": 0.06427665,
+  "unknown_costs": 0,
+  "input_tokens": 718715,
+  "output_tokens": 1865,
+  "cost_sources": [
+    "api_usage_cost"
+  ]
+}

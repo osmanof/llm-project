@@ -1,0 +1,1451 @@
+{
+  "paper_id": "43",
+  "title": "An Empirical Study of Realized GNN Expressiveness",
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "section": "Front matter",
+      "page": 1,
+      "text": "Yanbo Wang; Muhan Zhang. Institute of Artificial Intelligence, Peking University,\nBeijing, China. Corresponding author: Muhan Zhang (muhan@pku.edu.cn)."
+    },
+    {
+      "bid": "b002",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Research on the theoretical expressiveness of Graph Neural Networks (GNNs) has developed\nrapidly, and many methods have been proposed to enhance the expressiveness. However,\nmost methods do not have a uniform expressiveness measure except for a few that strictly\nfollow the $k$-dimensional Weisfeiler-Lehman ($k$-WL) test hierarchy, leading to\ndifficulties in quantitatively comparing their expressiveness. Previous research has\nattempted to use datasets for measurement, but facing problems with difficulty (any\nmodel surpassing 1-WL has nearly 100% accuracy), granularity (models tend to be either\n100% correct or near random guess), and scale (only several essentially different graphs\ninvolved). To address these limitations, we study the realized expressive power that a\npractical model instance can achieve using a novel expressiveness dataset, BREC, which\nposes greater difficulty (with up to 4-WL-indistinguishable graphs), finer granularity\n(enabling comparison of models between 1-WL and 3-WL), a larger scale (consisting of 800\n1-WL-indistinguishable graphs that are non-isomorphic to each other). We synthetically\ntest 23 models with higher-than-1-WL expressiveness on BREC. Our experiment gives the\nfirst thorough measurement of the realized expressiveness of those state-of-the-art\nbeyond-1-WL GNN models and reveals the gap between theoretical and realized\nexpressiveness. Dataset and evaluation codes are released at:\nhttps://github.com/GraphPKU/BREC."
+    },
+    {
+      "bid": "b003",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "GNNs have been extensively utilized in bioinformatics, recommender systems, social\nnetworks, and others, yielding remarkable outcomes [Duvenaud et al., 2015; Barabási et\nal., 2011; Fan et al., 2019; Wang et al., 2018b; Berg et al., 2017; Zhou et al., 2020].\nDespite impressive empirical achievements, related investigations have revealed that\nGNNs exhibit limited abilities to distinguish some similar but non-isomorphic graphs. In\npractical situations, the inability to recognize specific structures, such as benzene\nrings (6-member rings), may cause misleading learning results. Xu et al. (2019); Morris\net al. (2019) established a connection between the expressiveness of message-passing\nneural networks (MPNNs) and the WL test for graph isomorphism testing, demonstrating\nthat MPNN's upper bound is 1-WL. Numerous subsequent studies have proposed GNN variants\nwith enhanced expressiveness [Bevilacqua et al., 2022; Cotta et al., 2021; You et al.,\n2021; Zhang & Li, 2021]."
+    },
+    {
+      "bid": "b004",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "Given the multitude of models employing different approaches, such as feature injection,\nequivariance maintenance, and subgraph extraction, a unified framework that can\ntheoretically compare the expressive power among various variants is highly desirable.\nIn this regard, several attempts have been made under the $k$-WL architecture. Maron et\nal. (2019b) propose the concept of $k$-order invariant/equivariant graph networks, which\nunify linear layers while preserving permutation invariance/equivariance. Additionally,\nFrasca et al. (2022) unify recent subgraph GNNs and establish that their expressiveness\nupper bound is 3-WL. Zhang et al. (2023a) further construct a comprehensive\nexpressiveness hierarchy for subgraph GNNs. Nonetheless, the magnitude of the gaps\nremains unknown. Furthermore, there exist methods that are difficult to categorize\nwithin the $k$-WL hierarchy. For instance, Papp & Wattenhofer (2022) propose four\nextensions of GNNs, each of which cannot strictly compare with the other. Similarly,\nFeng et al. (2022) propose a GNN that is partially stronger than 3-WL yet fails to\ndistinguish many 3-WL-distinguishable graphs. In a different approach, Huang et al.\n(2023) propose evaluating expressiveness by enumerating specific significant\nsubstructures, such as 6-cycles. Zhang et al. (2023b) introduces biconnectivity as a\nmeasurement. Zhang et al. (2024) employs homomorphism to provide a more intricate\nframework."
+    },
+    {
+      "bid": "b005",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 1,
+      "text": "Without a unified theoretical characterization of expressiveness, employing\nexpressiveness datasets for empirical testing proves valuable. Notably, three\nexpressiveness datasets, EXP, CSL, and SR25, and some other combinations of difficult\ngraphs have been introduced by Abboud et al. (2021); Murphy et al. (2019); Balcilar et\nal. (2021); Bouritsas et al. (2022) and have found widespread usage in recent studies.\nHowever, the empirical results failed to contribute further to the research due to\nnotable limitations. Firstly, they lack sufficient difficulty. The EXP and CSL datasets\nsolely consist of examples where 1-WL fails, and most recent GNN variants have achieved\nperfect accuracy on these datasets. Secondly, the granularity of these datasets is too\ncoarse, which means that graphs in these datasets are generated using a single method,\nresulting in a uniform level of discrimination difficulty. Consequently, the performance\nof GNN variants often falls either at random guessing (completely indistinguishable) or\n100% (completely distinguishable), thereby hindering the provision of a nuanced measure\nof expressiveness. Lastly, these datasets suffer from small sizes, typically comprising\nonly a few substantially different graphs, raising concerns of incomplete measurement."
+    },
+    {
+      "bid": "b006",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "To overcome the limitations of previous datasets for a more meaningful empirical\nevaluation of realized expressiveness, i.e., the expressiveness that a practical model\ninstance can achieve, we first propose BREC, a new expressiveness dataset containing\n1-WL-indistinguishable graphs in 4 major categories: Basic, Regular, Extension, and CFI\ngraphs. Compared to previous datasets, BREC has a greater difficulty (up to\n4-WL-indistinguishable), finer granularity (can compare models between 1-WL and 3-WL),\nand larger scale (800 non-isomorphic graphs organized into 400 pairs, which can be\neasily extended to 319600 pairs or even more)."
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Due to the increased size and diversity of the dataset, the traditional classification\ntask may not be suitable for training-based evaluation methods relying on\ngeneralization. Thus, we propose a novel evaluation procedure based on directly\ncomparing the discrepancies between model outputs to test pure practical expressiveness.\nAcknowledging the impact of numerical precision owning to tiny differences between\ngraphs, we propose reliable paired comparisons building upon a statistical method\n[Fisher, 1992; Johnson & Wichern, 2007], which offers a precise error bound. Experiments\nverify that it aligns well with known theoretical results."
+    },
+    {
+      "bid": "b008",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "Finally, we comprehensively compared 23 representative beyond-1-WL models on BREC. Our\nexperiments for the first time give a reliable empirical comparison of state-of-the-art\nGNNs' realized expressiveness. Our results facilitate gaining deeper insights into\nvarious schemes to enhance GNNs' expressiveness. On BREC, GNN accuracies range from\n41.5% to 70.2%, with I$^2$-GNN [Huang et al., 2023] performing the best. The 70.2%\nhighest accuracy also implies that the dataset is far from saturation. Our evaluation\ncode is in https://github.com/GraphPKU/BREC."
+    },
+    {
+      "bid": "b009",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "Preliminary. We utilize the notation $\\{\\}$ to represent sets and $\\{\\!\\{\\}\\!\\}$ to\nrepresent multisets. The cardinality of a (multi)set $\\mathbb{S}$ is denoted as\n$|\\mathbb{S}|$. The index set is denoted as $[n]={1,\\dots,n}$. A graph is denoted as\n$\\mathcal{G} = (\\mathbb{V}(\\mathcal{G}), \\mathbb{E}(\\mathcal{G}))$, where\n$\\mathbb{V}(\\mathcal{G})$ represents the set of nodes or vertices and\n$\\mathbb{E}(\\mathcal{G})$ represents the set of edges. Without loss of generality, we\nassume $|\\mathbb{V}(\\mathcal{G})|=n$ and $\\mathbb{V}(\\mathcal{G}) = [n]$."
+    },
+    {
+      "bid": "b010",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "The permutation or reindexing of $\\mathcal{G}$ is denoted as $\\mathcal{G}^{\\pi} =\n(\\mathbb{V}(\\mathcal{G}^{\\pi}), \\mathbb{E}(\\mathcal{G}^{\\pi}))$ with the permutation\nfunction $\\pi : [n] \\rightarrow [n]$, s.t. $(u, v) \\in \\mathbb{E}(\\mathcal{G}) \\iff\n(\\pi(u), \\pi(v)) \\in \\mathbb{E}(\\mathcal{G}^{\\pi})$. Here node and edge features are\nexcluded from definitions for briefness. Additional discussions are in Appendix B."
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "Graph Isomorphism (GI) Problem. Two graphs $\\mathcal{G}$ and $\\mathcal{H}$ are\nconsidered isomorphic (denoted as $\\mathcal{G} \\simeq \\mathcal{H}$) if $\\exists~ \\phi$(a\nbijection mapping) :$ \\mathbb{V}(\\mathcal{G}) \\rightarrow \\mathbb{V}(\\mathcal{H})$ s.t.\n$(u, v) \\in \\mathbb{E}(\\mathcal{G})$ iff. $(\\phi(u), \\phi(v)) \\in\n\\mathbb{E}(\\mathcal{H})$. GI is essential in expressiveness. Only if a GNN successfully\ndistinguishes two non-isomorphic graphs can they be assigned different labels. Some\nresearchers [Chen et al., 2019; Geerts & Reutter, 2022] indicate the equivalence between\nGI and function approximation, underscoring the importance of GI. However, we currently\ndo not have polynomial-time algorithms for solving the GI problem. A naive solution\ninvolves iterating all $n!$ permutations to test whether such a bijection exists."
+    },
+    {
+      "bid": "b012",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "Weisfeiler-Lehman algorithm (WL). WL is a well-known isomorphism test relying on color\nrefinement [Weisfeiler & Leman, 1968]. In each iteration, WL assigns a state (or color)\nto each node by aggregating information from its neighboring nodes' states. This process\ncontinues until convergence, resulting in a multiset of node states representing the\nfinal graph representation. While WL effectively identifies most non-isomorphic graphs,\nit may fail in certain simple graphs, leading to the development of extended versions.\nOne such extension is $k$-WL, which treats each $k$-tuple of nodes as a unit for\naggregating information. Another slightly different method [Cai et al., 1989] is also\nreferred to as $k$-WL. To avoid confusion, we follow Morris et al. (2019) to call the\nformer $k$-WL and the latter $k$-FWL. Further information can be found in Appendix C."
+    },
+    {
+      "bid": "b013",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "Given the significance of GI and WL, several expressiveness datasets have been\nintroduced, with the following three being the most frequently utilized. We selected a\npair of graphs from each dataset, illustrated in Figure 1. Detailed statistics for these\ndatasets are presented in Table 1."
+    },
+    {
+      "bid": "b014",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 2,
+      "text": "EXP Dataset. This dataset is generated pairwise. Each graph in a pair includes two\ndisconnected components, the core component and planar component, where the former are\ntwo 1-WL-indistinguishable counterexamples while the latter are identical and only for\nadding noise. The task is binary classification based on whether core component\nsatisfies the SAT condition. Although it is formally consistent with general datasets,\nthe insufficient difficulty and number of different core components (only three\nsubstantially different pairs) results in most recent GNNs achieving nearly 100%\naccuracy, making detailed comparisons unavailable."
+    },
+    {
+      "bid": "b015",
+      "kind": "caption",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 3,
+      "label": "Figure 1",
+      "text": "Sample graphs in previous datasets Subfigures: EXP dataset core pair sample; CSL graph($m=10,r=2/3$); SR25 dataset sample"
+    },
+    {
+      "bid": "b016",
+      "kind": "table",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 3,
+      "label": "Table 1",
+      "text": "Dataset statistics\nDataset   |   # Graphs   |   # Core graphs [note a]   |   # Nodes   |   Distinguishing difficulty   |   Evaluation metrics\nEXP   |   1200   |   6   |   33-73   |   1-WL-indistinguishable   |   2-way classification\nCSL   |   150   |   10   |   41   |   1-WL-indistinguishable   |   10-way classification\nSR25   |   15   |   15   |   25   |   3-WL-indistinguishable   |   15-way classification\nBREC   |   800   |   800   |   10-198   |   1-WL to 4-WL-indistinguishable   |   Reliable Paired Comparisons\n• a: Core graphs represent graphs that actually serve to measure expressiveness."
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 3,
+      "text": "CSL Dataset. This dataset consists of Circulant Skip Links (CSL) graphs, which are\n1-WL-indistinguishable 4-degree regular graphs. 10 distinct CSL graphs are generated and\nreindexed 15 times, resulting in the dataset with 150 graphs. The task is to train a\n10-way classification model distinguishing each type. Because of the relatively low\ndifficulty and their fixed structure (only ten essentially different graphs with the\nsame number of nodes and degree), many recent expressive GNN models achieve close to\n100% accuracy. More details about CSL graphs are in Appendix D."
+    },
+    {
+      "bid": "b018",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 3,
+      "text": "SR25 Dataset. This dataset consists of 15 3-WL-indistinguishable Strongly Regular Graphs\n(SR) with parameter srg(25,12,5,6) (Footnote: Strongly regular graphs can be described\nby four parameters. More details can be found in Appendix A). In practice, SR25 is\ntransformed into a 15-way classification problem for mapping each graph into a different\nclass where the training and test graphs overlap. Most methods obtain 6.67% (1/15)\naccuracy due to 3-WL's high expressiveness. However, some methods partially surpassing\n3-WL can even achieve 100% accuracy."
+    },
+    {
+      "bid": "b019",
+      "kind": "text",
+      "section": "2 Limitations of Existing Datasets",
+      "page": 3,
+      "text": "These three datasets have limitations regarding difficulty, granularity, and scale. In\nterms of difficulty, they are all bounded by 3-WL, failing to evaluate models (partly)\nbeyond 3-WL [Feng et al., 2022]. In terms of granularity, the graphs are generated in\none way with repetive parameters, which easily leads to a 0/1 step function of model\nperformance and cannot measure subtle differences between models. In terms of scale, the\nnumber of substantially different graphs in the datasets is small, and the test results\nmay be incomplete to reflect expressiveness measurement."
+    },
+    {
+      "bid": "b020",
+      "kind": "text",
+      "section": "3 BREC: A New Dataset for Expressiveness",
+      "page": 3,
+      "text": "We propose a new expressiveness dataset, BREC, to address the limitations regarding\ndifficulty, granularity, and scale. It consists of four major categories of graphs:\nBasic, Regular, Extension, and CFI. Basic graphs include relatively simple\n1-WL-indistinguishable graphs. Regular graphs include four types of subcategorized\nregular graphs. Extension graphs include special graphs that arise when comparing four\nkinds of GNN extensions [Papp & Wattenhofer, 2022]. CFI graphs include graphs generated\nby CFI methods (Footnote: CFI is short for Cai-Furer-Immerman algorithm, which can\ngenerate counterexample graphs for any k-WL.) [Cai et al., 1989] with high difficulty.\nSome samples are shown in Fig 2."
+    },
+    {
+      "bid": "b021",
+      "kind": "text",
+      "section": "3.1 Dataset Composition",
+      "page": 3,
+      "text": "BREC includes 800 non-isomorphic graphs arranged in a pairwise manner to construct 400\npairs, with detailed composition as follows: (For detailed generation process, please\nrefer to Appendix P)"
+    },
+    {
+      "bid": "b022",
+      "kind": "text",
+      "section": "3.1 Dataset Composition",
+      "page": 3,
+      "text": "Basic Graphs. Basic graphs consist of 60 pairs of 1-WL-indistinguishable graphs from an\nexhaustive search and intentionally designed to be non-regular. This part can be\nregarded as an augmentation of the EXP dataset with similar difficulty. Nevertheless, it\noffers a greater abundance of instances and more intricate graph patterns. The\nrelatively small size also facilitates visualization and analysis."
+    },
+    {
+      "bid": "b023",
+      "kind": "text",
+      "section": "3.1 Dataset Composition",
+      "page": 3,
+      "text": "Regular Graphs. Regular graphs consist of 140 pairs of regular graphs, subcategoried to\nsimple regular graphs, strongly regular graphs, 4-vertex condition graphs and distance\nregular graphs. A regular graph refers to a graph where all nodes possess the same\ndegree. It is 1-WL-indistinguishable, and some studies delve into the analysis of GNN\nexpressiveness from this perspective [Li et al., 2020; Zhang & Li, 2021]. By expanding\nupon the existing subdivisions of regular graphs, this section widens the range of\ndifficulty and complexity. Moreover, unlike the previous datasets, regular graphs are\nnot limited to sharing identical parameters for all graphs within each category, greatly\nenhancing diversity. More details about regular graphs can be found in Appendix A."
+    },
+    {
+      "bid": "b024",
+      "kind": "caption",
+      "section": "3 BREC: A New Dataset for Expressiveness",
+      "page": 4,
+      "label": "Figure 2",
+      "text": "BREC dataset samples Subfigures: Basic; Simple Regular; Strongly regular; Extension; CFI"
+    },
+    {
+      "bid": "b025",
+      "kind": "text",
+      "section": "3.1 Dataset Composition",
+      "page": 4,
+      "text": "Extension Graphs. Extension graphs consist of 100 pairs of graphs inspired by Papp &\nWattenhofer (2022). They proposed 4 types of theoretical GNN extensions: $k$-WL\nhierarchy ($k$-WL), substructure-counting ($S_k$), $k$-hop-subgraph ($N_k$), and\nnode-marking ($M_k$). These extensions do not possess a strict comparative relationship\nwith each other. Leveraging the insights from theoretical analysis and some empirically\nderived findings, we generated and sampled graphs between 1-WL and 3-WL distinguishing\ndifficulty to improve granularity. For more detailed definition of the GNN extensions,\nplease refer to Appendix E."
+    },
+    {
+      "bid": "b026",
+      "kind": "text",
+      "section": "3.1 Dataset Composition",
+      "page": 4,
+      "text": "CFI Graphs. CFI graphs consist of 100 pairs of graphs inspired by Cai et al. (1989).\nThey developed a method to generate graphs distinguishable by $k$-WL but not by\n$(k-1)$-WL for any $k$. We firstly implement it and create 100 pairs of graphs spanning\nup to 4-WL-indistinguishable, even surpassing the current research's upper bounds. As\nthe most challenging part, it pushes the upper limit of difficulty even higher.\nFurthermore, the graph sizes in this section are larger than other parts (up to 198\nnodes). It intensifies the challenge of the dataset, demanding a model's ability to\nprocess graphs with heterogeneous sizes effectively."
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "section": "3.2 Advantages",
+      "page": 4,
+      "text": "Difficulty. The CFI graphs raise difficulty to 4-WL-indistinguishable. The newly\ninvolved 4-vertex condition and distance regular graphs also pose greater challenges."
+    },
+    {
+      "bid": "b028",
+      "kind": "text",
+      "section": "3.2 Advantages",
+      "page": 4,
+      "text": "Granularity. The different classes of graphs in BREC exhibit varying difficulty levels,\neach contributing to the dataset in distinct ways. Basic graphs contain fundamental\n1-WL-indistinguishable graphs as a starting point. Regular graphs extend the CSL and\nSR25 datasets. The major components of regular graphs are simple regular graphs and\nstrongly regular graphs, where 1-WL and 3-WL fail, respectively. Including 4-vertex\ncondition graphs and distance regular graphs further elevates the complexity. Extension\ngraphs bridge the gap between 1-WL and 3-WL, offering a finer-grained comparison for\nevaluating models beyond 1-WL. CFI graphs span the difficulty up to\n4-WL-indistinguishable. By comprehensive compositions, BREC explores the boundaries of\ngraph pattern distinguishability."
+    },
+    {
+      "bid": "b029",
+      "kind": "text",
+      "section": "3.2 Advantages",
+      "page": 4,
+      "text": "Scale. While previous datasets relied on only a few essentially different graphs, BREC\nutilizes a collection of 800 different graphs organized as 400 pairs. This significant\nincrease in the number of graphs greatly enhances the diversity. The larger graph set in\nBREC also contributes to a more varied distribution of graph statistics (Appendix F). In\ncontrast, previous datasets such as CSL and SR25 only have the same number of nodes and\ndegrees across all graphs. BREC can also be easily further scaled up to 319600 pairs by\niterating over all possible compare combinations, or even more by adding more graphs as\nit is a small sample of what we have done in the generation process (Appendix P).\nHowever, we deliberately did not scale it to facilitate a lower testing burden and\nbalance the distribution of graphs with different difficulties. The experiments also\nverify that current size is enough to find subtle differences between models."
+    },
+    {
+      "bid": "b030",
+      "kind": "caption",
+      "section": "4 RPC: A New Evaluation Diagram",
+      "page": 5,
+      "label": "Figure 3",
+      "text": "Evaluation Method. (a) illustrates the training framework, where two non-isomorphic graphs are input into a Siamese network architecture to increase the distance between their respective representations. (b) presents the RPC (Reliability and Performance Characterization) pipeline, which comprises two main components: the Major Procedure and the Reliability Check. The Major Procedure operates on non-isomorphic pairs to quantify the external differences, whereas the Reliability Check is performed on isomorphic pairs to assess internal fluctuations. We calculate the corresponding $T^2$-statistics and compare them with a predefined threshold. A pair is considered successfully distinguished only if it passes both tests. Subfigures: Training Framework; RPC Pipeline"
+    },
+    {
+      "bid": "b031",
+      "kind": "text",
+      "section": "4 RPC: A New Evaluation Diagram",
+      "page": 5,
+      "text": "This section introduces a novel training framework and evaluation diagram for BREC.\nUnlike previous datasets, BREC departs from the conventional classification setting,\nwhere each graph is assigned a label, a classification model is trained, and the\naccuracy on test graphs serves as the measure of expressiveness. The labeling schemes\nused in previous datasets like semantic labels based on SAT conditions in EXP, or\ndistinct labels for essentially different graphs in CSL and SR25, do not apply to BREC.\nThere are two primary reasons. First, BREC aims to enrich the diversity of graphs, which\nprecludes using a semantic label tied to SAT conditions, as it would significantly limit\nthe range of possible graphs. Second, assigning a distinct label to each graph in BREC\nwould result in an 800-class classification problem, where performance could be\ninfluenced by factors other than expressiveness. Our core idea is to measure models'\npractical \"separating power\" directly. Thus BREC is organized in pairs, where each pair\nis individually tested (i.e., we train an individual GNN for each pair) to determine\nwhether a GNN can distinguish them. By adopting a pairwise evaluation method, BREC\nprovides a more focused measure of models' expressiveness, aligning to assess\ndistinguishing ability."
+    },
+    {
+      "bid": "b032",
+      "kind": "text",
+      "section": "4 RPC: A New Evaluation Diagram",
+      "page": 5,
+      "text": "Nevertheless, how can we say a pair of graphs is successfully distinguished? Previous\nresearchers tend to set a small threshold (like 1E-4) manually. If the embedding\ndistance between them is larger than the threshold, the GNN is considered can\ndistinguish them. This setting may satisfy previous datasets' requirements due to the\nrelatively simple construction. However, it lacks reliability on numerical precision\nwith more complex graphs where tiny differences may even overlap with numerical\nfluctuations. In order to yield dependable outcomes, we propose an evaluation method\nmeasuring both external difference and internal fluctuations. Furthermore, we introduce\na training framework for pairwise data, employing the siamese network design [Koch et\nal., 2015] and contrastive loss [Hadsell et al., 2006; Wang et al., 2018a]. The pipeline\nis depicted in Fig 4(a). We also did an ablation study on the effectiveness of our RPC,\nshown in Appendix H."
+    },
+    {
+      "bid": "b033",
+      "kind": "text",
+      "section": "4.1 Training Framework",
+      "page": 5,
+      "text": "We adhere to the siamese network design [Koch et al., 2015] to train a model to\ndistinguish each pair of graphs. The central component consists of two identical models\nmaintaining identical parameters. For a pair of graphs inputted, it outputs a pair of\nembeddings. Subsequently, the difference between them is assessed using cosine\nsimilarity. The loss function is formulated as follows: \\begin{equation} L(f,\n{\\mathcal{G}}, {\\mathcal{H}}) = \\text{Max}(0, \\frac{f({\\mathcal{G}}) \\cdot\nf({\\mathcal{H}})}{|| f({\\mathcal{G}}) || ~ || f({\\mathcal{H}}) ||} - \\gamma),\n\\tag{1}\\end{equation} where the GNN model $f : \\{{\\mathcal{G}}\\} \\rightarrow\n\\mathbb{R}^{d}$, ${\\mathcal{G}}$ and ${\\mathcal{H}}$ are two graphs, and $\\gamma$ is a\nmargin hyperparameter (set to 0 in our experiments). The loss function aims to promote\nthe cosine similarity value lower than $\\gamma$, thereby encouraging a greater\nseparation between the two graph embeddings."
+    },
+    {
+      "bid": "b034",
+      "kind": "text",
+      "section": "4.1 Training Framework",
+      "page": 5,
+      "text": "The training process yields several benefits for the models. Firstly, it helps the GNN\nto achieve its theoretical expressiveness. The GNN expressiveness analysis focuses\nprimarily on the network's structure without imposing any constraints on its parameters,\nwhich means it is exploring the expressiveness of a group of functions. If a model with\nparticular parameters can distinguish a pair of graphs, the model's design and structure\nare considered possessing sufficient expressiveness. However, it is impractical to\niterate all possible parameter combinations to test the real upper bound. Hence,\ntraining can realize searching in the function space, enabling models to achieve better\npractical expressiveness. Furthermore, training aids components to possess specific\nproperties, such as injectivity and universal approximation, which are vital for\nattaining theoretical expressiveness. These properties require specific parameter\nconfigurations, but randomly initialized parameters may not satisfy. Moreover, through\ntraining, model-distinguishable pairs are more easily discriminated from\nmodel-indistinguishable pairs, which helps reducing the false negative rate caused by\nnumerical precision. The difference between model-distinguishable pairs' embeddings is\nfurther magnified in the pairwise contrastive training process. However, the difference\nfor model-indistinguishable pairs caused by numerical precision remains unaffected\nmainly. The framework is shown in Fig 4(a). We also conducted an ablation study\ncomparing training and random weights, as presented in Appendix G."
+    },
+    {
+      "bid": "b035",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "We evaluate models by comparing the outputs of two non-isomorphic graphs. If we notice a\nsignificant difference between the outputs, we conclude that the GNN can distinguish the\npair of graphs. However, setting a suitable threshold can be challenging. A large\nthreshold may yield false negatives, which means the model can distinguish the pair, but\nthe observed difference falls short of the threshold. Conversely, a small threshold may\nyield false positives, which means the model cannot distinguish the pair, but\nfluctuating errors cause the difference to exceed the threshold."
+    },
+    {
+      "bid": "b036",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "To address the issue of fluctuating errors, we draw inspiration from Paired Comparisons\n[Fisher, 1992]. It involves comparing two groups of results instead of a single pair.\nThe influence of random errors is mitigated by repeatedly generating results and\ncomparing the two groups of results. Building upon it, we introduce a method called\nReliable Paired Comparison (RPC) to verify whether a GNN genuinely produces distinct\noutputs for a pair of graphs. The pipeline is depicted in Fig 4(b)."
+    },
+    {
+      "bid": "b037",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "RPC consists of two main components: Major Procedure and Reliability Check. The Major\nProcedure is conducted on a pair of non-isomorphic graphs to measure their\ndissimilarity. In contrast, the Reliability Check is conducted on graph automorphisms to\ncapture internal fluctuations."
+    },
+    {
+      "bid": "b038",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "Major Procedure. Given two non-isomorphic graphs ${\\mathcal{G}}, {\\mathcal{H}}$, we\ncreate $q$ copies of each by random permutation (still isomorphic to original graph) to\ngenerate two groups of graphs, denoted as: \\begin{equation} {\\mathcal{G}}_{i},\n~{\\mathcal{H}}_{i}, ~i\\in[q]. \\tag{2}\\end{equation} Supposing the GNN\n$f:\\{{\\mathcal{G}}\\} \\rightarrow \\mathbb{R}^{d}$, we first calculate $q$ differences\nutilizing Paired Comparisons. \\begin{equation} {\\bm{d}}_{i} = f({\\mathcal{G}}_{i}) -\nf({\\mathcal{H}}_{i}), ~i\\in[q]. \\tag{3}\\end{equation}"
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "Assumption 4.1: ${\\bm{d}}_{i}$ are independent $\\mathcal{N}({\\bm{\\mu}}, {\\bm{\\Sigma}})$\nrandom vectors."
+    },
+    {
+      "bid": "b040",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "The above assumption is based on a more basic assumption that $f({\\mathcal{G}}_{i}),\n~f({\\mathcal{H}}_{i})$ follow Gaussian distributions, which presumes that random\npermutation only introduces Gaussian noise to the result."
+    },
+    {
+      "bid": "b041",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "If the GNN cannot distinguish ${\\mathcal{G}}$ and ${\\mathcal{H}}$, the mean difference\nshould satisfy ${\\bm{\\mu}} = \\mathbf{0}$. To check whether the equation holds, we can\nconduct an $\\alpha$-level Hotelling's T-square test, comparing the hypotheses $H_{0} :\n{\\bm{\\mu}} = \\mathbf{0}$ against $H_{1}: {\\bm{\\mu}} \\neq \\mathbf{0}$. The\n$T^{2}$-statistic for ${\\bm{\\mu}}$ is calculated as follows:"
+    },
+    {
+      "bid": "b042",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "\\begin{equation} T^{2} = q (\\overline{{\\bm{d}}} - {\\bm{\\mu}})^{T} {\\bm{S}}^{-1}\n(\\overline{{\\bm{d}}} - {\\bm{\\mu}}), \\tag{4}\\end{equation} where \\begin{equation}\n\\overline{{\\bm{d}}} = \\frac{1}{q}\\sum_{i=1}^{q} {\\bm{d}}_{i}, ~ {\\bm{S}} =\n\\frac{1}{q-1}\\sum_{i=1}^{q}({\\bm{d}}_{i} - \\overline{{\\bm{d}}}) ({\\bm{d}}_{i} -\n\\overline{{\\bm{d}}})^{T}. \\tag{5}\\end{equation}"
+    },
+    {
+      "bid": "b043",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "Hotelling's T-square test proves that $T^2$ is distributed as an\n$\\frac{(q-1)d}{q-d}F_{d, q-d}$ random variable, where $F_{d, q-d}$ represents\n$F$-distribution with degree of freedom $d, q-d$ [Hotelling, 1992]. The theorem\nestablishes a connection between the unknown parameter ${\\bm{\\mu}}$ and a definite\ndistribution $F_{d, q-d}$, allowing us to confirm the confidence interval of\n${\\bm{\\mu}}$ by testing the distribution fit. To test the hypothesis $H_{0} : {\\bm{\\mu}}\n= \\mathbf{0}$, we substitute ${\\bm{\\mu}} = \\mathbf{0}$ into Equation (4), obtaining\n$T^{2}_{\\text{test}} = q \\overline{{\\bm{d}}}^T {\\bm{S}}^{-1} \\overline{{\\bm{d}}}$. Then\nan $\\alpha$-level test of $H_{0} : {\\bm{\\mu}} = \\mathbf{0}$ versus $H_{1} : {\\bm{\\mu}}\n\\neq \\mathbf{0}$ accepts $H_{0}$ (the GNN cannot distinguish the pair) if:\n\\begin{equation} T^{2}_{\\text{test}} = q \\overline{{\\bm{d}}}^{T} {\\bm{S}}^{-1}\n\\overline{{\\bm{d}}} < \\frac{(q-1)d}{(q-d)}F_{d,q-d}(\\alpha), \\tag{6}\\end{equation} where\n$F_{d,q-d}(\\alpha)$ is the upper (100$\\alpha$)th percentile of the $F$-distribution\n$F_{d,q-d}$ [Fisher, 1950] with $d$ and $q-d$ degrees of freedom. Similarly, we reject\n$H_{0}$ (the GNN can distinguish the pair) if \\begin{equation} T^{2}_{\\text{test}} = q\n\\overline{{\\bm{d}}}^{T} {\\bm{S}}^{-1} \\overline{{\\bm{d}}} >\n\\frac{(q-1)d}{(q-d)}F_{d,q-d}(\\alpha). \\tag{7}\\end{equation}"
+    },
+    {
+      "bid": "b044",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "Reliability Check. With an appropriate choice of $\\alpha$, the Major Procedure provides\na dependable confidence interval for assessing the distinguishability. However, manually\nselected $\\alpha$ based on heuristics may not be optimal. Furthermore, computational\nprecisions can introduce distribution shifts in assumed Gaussian fluctuations. To\naddress this issue, we introduce the Reliability Check. It bridges external differences\nbetween two graphs and internal fluctuations within a single graph."
+    },
+    {
+      "bid": "b045",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 6,
+      "text": "WLOG, we replace ${\\mathcal{H}}$ by permutation of ${\\mathcal{G}}$, i.e.,\n${\\mathcal{G}}^{\\pi}$. We can then obtain the internal fluctuations within\n${\\mathcal{G}}$ by comparing it with ${\\mathcal{G}}^{\\pi}$, and the external difference\nbetween ${\\mathcal{G}}$ and ${\\mathcal{H}}$ by comparing ${\\mathcal{G}}$ and\n${\\mathcal{H}}$. We utilize the same step as Major Procedure on ${\\mathcal{G}}$ and\n${\\mathcal{G}}^{\\pi}$, calculating the $T^2$-statistics as: \\begin{align} &\nT^2_{\\text{reliability}} = ~q \\overline{{\\bm{d}}}^{T} {\\bm{S}}^{-1} \\overline{{\\bm{d}}},\n\\tag{8}\\\\ \\text{where}~~ & \\overline{{\\bm{d}}} = \\frac{1}{q}\\sum_{i=1}^{q} {\\bm{d}}_{i},\n{\\bm{d}}_{i} = f({\\mathcal{G}}_{i}) - f({\\mathcal{G}}_{i}^{\\pi}), i \\in [q], ~ \\tag{9}\\\\\n& {\\bm{S}} = \\frac{1}{q-1}\\sum_{i=1}^{q}({\\bm{d}}_{i} - \\overline{{\\bm{d}}})\n({\\bm{d}}_{i} - \\overline{{\\bm{d}}})^{T}. \\tag{10}\\end{align} Recalling that\n${\\mathcal{G}}$ and ${\\mathcal{G}}^{\\pi}$ are isomorphic, the GNN should not distinguish\nbetween them, implying that ${\\bm{\\mu}} = \\mathbf{0}$. Therefore, the test is considered\nreliable only if $T^2_{\\text{reliability}} < \\frac{(q-1)d}{(q-d)}F_{d,q-d}(\\alpha)$.\nCombining the reliability and distinguishability results, we get the complete RPC (Fig\n4(b)):"
+    },
+    {
+      "bid": "b046",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 7,
+      "text": "For each pair of graphs ${\\mathcal{G}}$ and ${\\mathcal{H}}$, we first calculate the\nthreshold value, denoted as $\\text{Threshold} = \\frac{(q-1)d}{(q-d)}F_{d,q-d}(\\alpha)$.\nNext, we conduct the Major Procedure on ${\\mathcal{G}}$ and ${\\mathcal{H}}$ for\ndistinguishability and perform the Reliability Check on ${\\mathcal{G}}$ and\n${\\mathcal{G}}^{\\pi}$ for Reliability. Only when $T^2_{\\text{test}}$ from the Major\nProcedure, and $T^2_{\\text{reliability}}$ from the Reliability Check, satisfying\n$T^2_{\\text{reliability}}<\\text{Threshold}<T^2_{\\text{test}}$, do we conclude that the\nGNN can distinguishing ${\\mathcal{G}}$ and ${\\mathcal{H}}$."
+    },
+    {
+      "bid": "b047",
+      "kind": "text",
+      "section": "4.2 Evaluation Method",
+      "page": 7,
+      "text": "We further propose Reliable Adaptive Paired Comparisons (RAPC), aiming to adaptively\nadjust the threshold and provide an upper bound for false positive rates. In practice,\nwe use RPC due to its less computational time and satisfactory performance. For more\ndetails, please refer to Appendix I."
+    },
+    {
+      "bid": "b048",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "In this section, we evaluate the expressiveness of 23 representative models using our\nBREC dataset."
+    },
+    {
+      "bid": "b049",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Model selection. We evaluate six categories of methods: non-GNN methods, subgraph-based\nGNNs, $k$-WL-hierarchy-based GNNs, substructure-based GNNs, transformer-based GNNs, and\nrandom GNNs. We implement four types of non-GNN baselines based on Papp & Wattenhofer\n(2022); Ying et al. (2021), including WL test (3-WL and SPD-WL), counting substructures\n($S_3$ and $S_4$), k-hop neighbors ($N_1$ and $N_2$), and node marking ($M_1$). We\nimplemented them by adding additional features during the WL test update or using\nheterogeneous message passing. Note that they are more theoretically significant than\npractical since they may require exhaustive enumeration or exact isomorphism encoding of\nvarious substructures. We additionally included 16 state-of-the-art GNNs, including NGNN\n[Zhang & Li, 2021], DE+NGNN [Li et al., 2020], DS/DSS-GNN [Bevilacqua et al., 2022], SUN\n[Frasca et al., 2022], SSWL_P [Zhang et al., 2023a], GNN-AK [Zhao et al., 2022a], KP-GNN\n[Feng et al., 2022], I$^2$-GNN [Huang et al., 2023], PPGN [Maron et al., 2019a],\n$\\delta$-k-LGNN [Morris et al., 2020], KC-SetGNN [Zhao et al., 2022b], GSN [Bouritsas et\nal., 2022], DropGNN [Papp et al., 2021], OSAN [Qian et al., 2022], and Graphormer [Ying\net al., 2021]."
+    },
+    {
+      "bid": "b050",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Observation 1. The realized expressiveness closely conforms to the anticipated\ntheoretical expectations in general. Moreover, it posits an empirical measurement for\nGNNs lacking precise theoretical expressiveness."
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Table 2 showcases the principal findings. $N_2$ performs best among non-GNNs, and\nI$^2$-GNN attains the highest accuracy among GNNs. Subgraph-based GNNs generally exhibit\noutcomes comparable to theoretical comparative results. The results on k-WL\nhierarchy-based GNNs reveal distinctions between global and local methods. Regarding\nsubstructure GNNs and random GNNs, we initially provide empirical evaluation results on\nexpressiveness. Detailed experimental specifications are included in Appendix O. We also\nfirstly implemented the tight bound expressiveness of GNNs to provide a more precise\nunderstanding of the realized expressiveness compared to the theoretical expressiveness.\nThe detailed results can be found in Appendix N."
+    },
+    {
+      "bid": "b052",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Non-GNN baselines. 3-WL successfully distinguishes all Basic graphs, Extension graphs,\nsimple regular graphs and 60 CFI graphs as expected. $S_3$, $S_4$, $N_1$, and $N_2$\ndemonstrate excellent performance on small-radius graphs such as Basic, Regular, and\nExtension graphs. However, due to their limited receptive fields, they struggle to\ndistinguish large-radius graphs like CFI graphs. Noting that the expressiveness of $S_3$\nand $S_4$ is bounded by $N_1$ and $N_2$, respectively, as analyzed by Papp & Wattenhofer\n(2022). Conversely, $M_1$ is implemented by heterogeneous message passing, which makes\nit unaffected by large graph diameters, thus maintaining its performance across\ndifferent graphs. SPD-WL is another 1-WL extension operated on a complete graph with\nshortest path distances as edge features. It may degrade to 1-WL on low-radius graphs,\ncausing its relatively poor performance."
+    },
+    {
+      "bid": "b053",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Subgraph-based GNNs. Regarding subgraph-based models, they can generally distinguish\nalmost all Basic graphs, simple regular graphs and Extension graphs. However, an\nexception lies with NGNN, which performs poorly in Extension graphs due to its\nsimplicial node selection policy and lack of node labeling. Two other exceptions are\nKP-GNN and I$^2$-GNN, both exhibiting exceptional performance in Regular graphs. KP-GNN\ncan differentiate a substantial number of strongly regular graphs and 4-vertex condition\ngraphs by peripheral subgraphs, surpassing the 3-WL partially. And I$^2$-GNN surpasses\nthe limitations of 3-WL partially through its enhanced cycle-counting power."
+    },
+    {
+      "bid": "b054",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "Observation 2. The realized expressiveness does not consistently increase as the\nsubgraph radius expands. Hence, optimizing the realized expressiveness necessitates\nidentifying an optimal subgraph radius value."
+    },
+    {
+      "bid": "b055",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 7,
+      "text": "A salient factor affecting the performance lies in the subgraph radius. GNNs yield\nsuperior real expressiveness as the subgraph radius expands and is expected as well for\nrealized expressiveness. Nonetheless, in practical implementation, the expansion of the\nradius may engender the dilution of information, wherein the receptive field expands to\nencompass some extraneous or noisy data. Consequently, we consider the subgraph radius\nas a hyperparameter, fine-tuning it for each model, and present the optimal\nhyperparameters in Table 10. Further details can be found in Appendix J."
+    },
+    {
+      "bid": "b056",
+      "kind": "table",
+      "section": "5 Experiment",
+      "page": 8,
+      "label": "Table 2",
+      "text": "Pair distinguishing accuracies on BREC\nType   |   Model   |   Basic Graphs (60) / Number   |   Basic Graphs (60) / Accuracy   |   Regular Graphs (140) / Number   |   Regular Graphs (140) / Accuracy   |   Extension Graphs (100) / Number   |   Extension Graphs (100) / Accuracy   |   CFI Graphs (100) / Number   |   CFI Graphs (100) / Accuracy   |   Total (400) / Number   |   Total (400) / Accuracy\nNon-GNNs   |   3-WL   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   60   |   60.0%   |   270   |   67.5%\nNon-GNNs   |   SPD-WL   |   16   |   26.7%   |   14   |   11.7%   |   41   |   41%   |   12   |   12%   |   83   |   20.8%\nNon-GNNs   |   $S_3$   |   52   |   86.7%   |   48   |   34.3%   |   5   |   5%   |   0   |   0%   |   105   |   26.2%\nNon-GNNs   |   $S_4$   |   60   |   100%   |   99   |   70.7%   |   84   |   84%   |   0   |   0%   |   243   |   60.8%\nNon-GNNs   |   $N_1$   |   60   |   100%   |   99   |   85%   |   93   |   93%   |   0   |   0%   |   252   |   63%\nNon-GNNs   |   $N_2$   |   60   |   100%   |   138   |   98.6%   |   100   |   100%   |   0   |   0%   |   298   |   74.5%\nNon-GNNs   |   $M_1$   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   41   |   41%   |   251   |   62.8%\nSubgraph GNNs   |   NGNN   |   59   |   98.3%   |   48   |   34.3%   |   59   |   59%   |   0   |   0%   |   166   |   41.5%\nSubgraph GNNs   |   DE+NGNN   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   21   |   21%   |   231   |   57.8%\nSubgraph GNNs   |   DS-GNN   |   58   |   96.7%   |   48   |   34.3%   |   100   |   100%   |   16   |   16%   |   222   |   55.5%\nSubgraph GNNs   |   DSS-GNN   |   58   |   96.7%   |   48   |   34.3%   |   100   |   100%   |   15   |   15%   |   221   |   55.2%\nSubgraph GNNs   |   SUN   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   13   |   13%   |   223   |   55.8%\nSubgraph GNNs   |   SSWL_P   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   38   |   38%   |   248   |   62%\nSubgraph GNNs   |   GNN-AK   |   60   |   100%   |   50   |   35.7%   |   97   |   97%   |   15   |   15%   |   222   |   55.5%\nSubgraph GNNs   |   KP-GNN   |   60   |   100%   |   106   |   75.7%   |   98   |   98%   |   11   |   11%   |   275   |   68.8%\nSubgraph GNNs   |   I$^2$-GNN   |   60   |   100%   |   100   |   71.4%   |   100   |   100%   |   21   |   21%   |   281   |   70.2%\nk-WL GNNs   |   PPGN   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   23   |   23%   |   233   |   58.2%\nk-WL GNNs   |   $\\delta$-k-LGNN   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   6   |   6%   |   216   |   54%\nk-WL GNNs   |   KC-SetGNN   |   60   |   100%   |   50   |   35.7%   |   100   |   100%   |   1   |   1%   |   211   |   52.8%\nSubstructure GNNs   |   GSN   |   60   |   100%   |   99   |   70.7%   |   95   |   95%   |   0   |   0%   |   254   |   63.5%\nRandom GNNs   |   DropGNN   |   52   |   86.7%   |   41   |   29.3%   |   82   |   82%   |   2   |   2%   |   177   |   44.2%\nRandom GNNs   |   OSAN   |   56   |   93.3%   |   8   |   5.7%   |   79   |   79%   |   5   |   5%   |   148   |   37%\nTransformer GNNs   |   Graphormer   |   16   |   26.7%   |   12   |   8.6%   |   41   |   41%   |   10   |   10%   |   79   |   19.8%"
+    },
+    {
+      "bid": "b057",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "Observation 3. Profound design and encoding elevate realized expressiveness and\npractical performance even without theoretical expressiveness improvement."
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "The inclusion of distance encoding in DE+NGNN and I$^2$-GNN facilitates enhanced\ndifferentiation among distinct hops within a specified subgraph radius, particularly in\nlarger subgraph radii. While certain node labeling techniques have been proven to\npossess equivalent expressiveness capabilities [Zhang et al., 2023a], it is consistently\nobserved that distance encoding effectively amplifies realized expressiveness and\nreal-world performance. Regarding DS-GNN, DSS-GNN, GNN-AK, SUN, and SSWL_P, they employ\nanalogous aggregation schemes with minor variations in their operations. These models\nshowcase comparable performance, with SSWL_P outperforming the rest, which aligns with\nthe notion that SSWL_P achieves the highest degree of expressiveness through the\nimplementation of meticulously selected components [Zhang et al., 2023a]."
+    },
+    {
+      "bid": "b059",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "$k$-WL hierarchy-based GNNs. For the $k$-WL-hierarchy-based models, we adopt two\nimplemented approaches: high-order simulation and local-WL simulation. PPGN serves as\nthe representative work for the former, while $\\delta$-k-LGNN and KCSet-GNN as the\nlatter."
+    },
+    {
+      "bid": "b060",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "Observation 4. The realized expressiveness does not consistently increase as the number\nof layer increases. Hence, optimizing the realized expressiveness necessitates\nidentifying optimal number of layers ."
+    },
+    {
+      "bid": "b061",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "For GNNs emulating k-WL, the number of layers becomes a pivotal factor as each layer\nrepresents one WL iteration. Increasing the number of layers results in a progressive\nenhancement of expressiveness; nevertheless, it may encounter over-smoothing issues.\nConsequently, a diligent exploration of the optimal hyperparameters is conducted as in\nK. PPGN perfectly aligns its performance with 3-WL across all graphs except for CFI\ngraphs with large radii. Nonetheless, PPGN still surpasses most GNNs in CFI graphs due\nto global $k$-WL's global receptive field. For $\\delta$-k-LGNN, we set $k=2$, while for\nKCSet-GNN, we set $k=3,c=2$ to simulate local 3-WL, adhering to the original\nconfiguration. By comparing the output results with relatively small diameters, we\nobserved that local WL matches the performance of general $k$-WL. However, local WL\nexhibits lower performance for CFI graphs due to insufficient receptive fields."
+    },
+    {
+      "bid": "b062",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 8,
+      "text": "Substructure-based GNNs For substructure-based GNNs, we select GSN, which incorporates\nsubstructure isomorphism counting as features. The best result obtained for GSN-e is\nreported when setting $k=4$. For further exploration of policy and size, please refer to\nAppendix L."
+    },
+    {
+      "bid": "b063",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 9,
+      "text": "Random GNNs Random GNNs are unsuitable for GI problems since even identical graphs can\nyield different outcomes due to inherent randomness. However, the RPC can quantify\nfluctuations in the randomization process, thereby enabling testing for random GNNs. We\ntest DropGNN and OSAN. For more details regarding the crucial factor of random samples,\nplease refer to Appendix M."
+    },
+    {
+      "bid": "b064",
+      "kind": "text",
+      "section": "5 Experiment",
+      "page": 9,
+      "text": "Transformer-based GNNs For transformer-based GNNs, we select Graphormer, which is\nanticipated to possess expressiveness with SPD-WL. The results also verify that."
+    },
+    {
+      "bid": "b065",
+      "kind": "text",
+      "section": "6 Conclusion and Future Work",
+      "page": 9,
+      "text": "This paper undertakes a thorough empirical re-evaluation of GNN expressiveness,\npresenting the most comprehensive findings thus far. To address previous limitations on\nmeasurement, this study introduces a novel dataset called BREC, along with a test\nmethodology named RPC. The experiment reveals a noticeable disparity between theoretical\nexpectations and realized expressiveness. The algorithms implemented for the first time\nalso provide valuable tools."
+    },
+    {
+      "bid": "b066",
+      "kind": "text",
+      "section": "6 Conclusion and Future Work",
+      "page": 9,
+      "text": "In addition to the expressiveness comparison primarily based on graph isomorphism (GI),\nthere exist several alternative metrics for expressiveness evaluation, such as\nsubstructure countings. However, they are often conducted on datasets not specifically\ndesigned for expressiveness [Huang et al., 2023; Zhao et al., 2022a; Chen et al., 2020],\nwhich can lead to biased results caused by spurious correlations. Certain methods may\nencounter difficulties in identifying a specific substructure, but they might\nsuccessfully capture another property that is correlated with substructures, thereby\nyielding false indications of high performance. This problem can be alleviated by BREC\nwith difficult graphs. We reveal the generation process of BREC in Appendix P to be\nutilized in more tasks. We also hope realized expressiveness will aid researchers\nexploring in other domains."
+    },
+    {
+      "bid": "b067",
+      "kind": "text",
+      "section": "Acknowledgements",
+      "page": 9,
+      "text": "This work is partially supported by the National Key R&D Program of China\n(2022ZD0160300), the National Key R&D Program of China (2021ZD0114702), the National\nNatural Science Foundation of China (62276003), and Alibaba Innovative Research Program."
+    },
+    {
+      "bid": "b068",
+      "kind": "text",
+      "section": "Impact Statement",
+      "page": 9,
+      "text": "This paper presents research aimed at enhancing the expressiveness of Graph Neural\nNetworks (GNNs). While GNNs have the potential for wide-ranging applications with\nsignificant societal implications, this study specifically focuses on investigating and\nimproving expressiveness, without delving into any specific real-world dataset\napplications. As a result, we do not emphasize any specific social impacts in this work."
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Abboud, R., Ceylan, İ. İ., Grohe, M., and Lukasiewicz, T. The surprising power of graph\nneural networks with random node initialization. In Zhou, Z. (ed.), Proceedings of the\nThirtieth International Joint Conference on Artificial Intelligence, IJCAI 2021, Virtual\nEvent / Montreal, Canada, 19-27 August 2021, pp. 2112–2118. ijcai.org, 2021. DOI:\n10.24963/ijcai.2021/291. URL https://doi.org/10.24963/ijcai.2021/291."
+    },
+    {
+      "bid": "b070",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Babai, L. and Kucera, L. Canonical labelling of graphs in linear average time. In 20th\nAnnual Symposium on Foundations of Computer Science (sfcs 1979), pp. 39–46. IEEE, 1979."
+    },
+    {
+      "bid": "b071",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Balcilar, M., Héroux, P., Gauzere, B., Vasseur, P., Adam, S., and Honeine, P. Breaking\nthe limits of message passing graph neural networks. In International Conference on\nMachine Learning, pp. 599–608. PMLR, 2021."
+    },
+    {
+      "bid": "b072",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Barabási, A.-L., Gulbahce, N., and Loscalzo, J. Network medicine: a network-based\napproach to human disease. Nature reviews genetics, 12(1):56–68, 2011."
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Berg, R. v. d., Kipf, T. N., and Welling, M. Graph convolutional matrix completion.\narXiv preprint arXiv:1706.02263, 2017."
+    },
+    {
+      "bid": "b074",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Bevilacqua, B., Frasca, F., Lim, D., Srinivasan, B., Cai, C., Balamurugan, G.,\nBronstein, M. M., and Maron, H. Equivariant subgraph aggregation networks. In The Tenth\nInternational Conference on Learning Representations, ICLR 2022, Virtual Event, April\n25-29, 2022. OpenReview.net, 2022. URL https://openreview.net/forum?id=dFbKQaRk15w."
+    },
+    {
+      "bid": "b075",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Bouritsas, G., Frasca, F., Zafeiriou, S., and Bronstein, M. M. Improving graph neural\nnetwork expressivity via subgraph isomorphism counting. IEEE Transactions on Pattern\nAnalysis and Machine Intelligence, 45(1):657–668, 2022."
+    },
+    {
+      "bid": "b076",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Brouwer, A. E., Haemers, W. H., Brouwer, A. E., and Haemers, W. H. Strongly regular\ngraphs. Spectra of graphs, pp. 115–149, 2012."
+    },
+    {
+      "bid": "b077",
+      "kind": "text",
+      "section": "References",
+      "page": 9,
+      "text": "Brouwer, A. E., Ihringer, F., and Kantor, W. M. Strongly regular graphs satisfying the\n4-vertex condition. Combinatorica, 43(2):257–276, apr 2023. DOI:\n10.1007/s00493-023-00005-y. URL https://doi.org/10.1007%2Fs00493-023-00005-y."
+    },
+    {
+      "bid": "b078",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Cai, J.-Y., Furer, M., and Immerman, N. An optimal lower bound on the number of\nvariables for graph identification. In 30th Annual Symposium on Foundations of Computer\nScience, pp. 612–617, 1989. DOI: 10.1109/SFCS.1989.63543."
+    },
+    {
+      "bid": "b079",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Chen, Z., Villar, S., Chen, L., and Bruna, J. On the equivalence between graph\nisomorphism testing and function approximation with gnns. Advances in neural information\nprocessing systems, 32, 2019."
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Chen, Z., Chen, L., Villar, S., and Bruna, J. Can graph neural networks count\nsubstructures? Advances in neural information processing systems, 33:10383–10395, 2020."
+    },
+    {
+      "bid": "b081",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Cotta, L., Morris, C., and Ribeiro, B. Reconstruction for powerful graph\nrepresentations. Advances in Neural Information Processing Systems, 34:1713–1726, 2021."
+    },
+    {
+      "bid": "b082",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Duvenaud, D. K., Maclaurin, D., Iparraguirre, J., Bombarell, R., Hirzel, T.,\nAspuru-Guzik, A., and Adams, R. P. Convolutional networks on graphs for learning\nmolecular fingerprints. Advances in neural information processing systems, 28, 2015."
+    },
+    {
+      "bid": "b083",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Fan, W., Ma, Y., Li, Q., He, Y., Zhao, E., Tang, J., and Yin, D. Graph neural networks\nfor social recommendation. In The world wide web conference, pp. 417–426, 2019."
+    },
+    {
+      "bid": "b084",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Feng, J., Chen, Y., Li, F., Sarkar, A., and Zhang, M. How powerful are k-hop message\npassing graph neural networks. In Oh, A. H., Agarwal, A., Belgrave, D., and Cho, K.\n(eds.), Advances in Neural Information Processing Systems, 2022. URL\nhttps://openreview.net/forum?id=nN3aVRQsxGd."
+    },
+    {
+      "bid": "b085",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Fisher, R. A. Contributions to mathematical statistics. 1950."
+    },
+    {
+      "bid": "b086",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Fisher, R. A. Statistical methods for research workers. Springer, 1992."
+    },
+    {
+      "bid": "b087",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Frasca, F., Bevilacqua, B., Bronstein, M., and Maron, H. Understanding and extending\nsubgraph gnns by rethinking their symmetries. Advances in Neural Information Processing\nSystems, 35:31376–31390, 2022."
+    },
+    {
+      "bid": "b088",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Geerts, F. and Reutter, J. L. Expressiveness and approximation properties of graph\nneural networks. In The Tenth International Conference on Learning Representations, ICLR\n2022, Virtual Event, April 25-29, 2022. OpenReview.net, 2022. URL\nhttps://openreview.net/forum?id=wIzUeM3TAU."
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Hadsell, R., Chopra, S., and LeCun, Y. Dimensionality reduction by learning an invariant\nmapping. In 2006 IEEE Computer Society Conference on Computer Vision and Pattern\nRecognition (CVPR'06), volume 2, pp. 1735–1742. IEEE, 2006."
+    },
+    {
+      "bid": "b090",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Hotelling, H. The generalization of student’s ratio. In Breakthroughs in statistics:\nFoundations and basic theory, pp. 54–65. Springer, 1992."
+    },
+    {
+      "bid": "b091",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Huang, N. T. and Villar, S. A short tutorial on the weisfeiler-lehman test and its\nvariants. In ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and\nSignal Processing (ICASSP), pp. 8533–8537. IEEE, 2021."
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Huang, Y., Peng, X., Ma, J., and Zhang, M. Boosting the cycle counting power of graph\nneural networks with i$^2$-gnns. In The Eleventh International Conference on Learning\nRepresentations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023. OpenReview.net, 2023. URL\nhttps://openreview.net/pdf?id=kDSmxOspsXQ."
+    },
+    {
+      "bid": "b093",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Johnson, R. A. and Wichern, D. W. Applied multivariate statistical analysis. Pearson\nPrentice Hall, Upper Saddle River, N.J, 6th ed edition, 2007. ISBN 978-0-13-187715-3.\nOCLC: ocm70867129."
+    },
+    {
+      "bid": "b094",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Koch, G., Zemel, R., Salakhutdinov, R., et al. Siamese neural networks for one-shot\nimage recognition. In ICML deep learning workshop, volume 2. Lille, 2015."
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Li, P., Wang, Y., Wang, H., and Leskovec, J. Distance encoding: Design provably more\npowerful neural networks for graph representation learning. Advances in Neural\nInformation Processing Systems, 33:4465–4478, 2020."
+    },
+    {
+      "bid": "b096",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Maron, H., Ben-Hamu, H., Serviansky, H., and Lipman, Y. Provably powerful graph\nnetworks. Advances in neural information processing systems, 32, 2019 a."
+    },
+    {
+      "bid": "b097",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Maron, H., Ben-Hamu, H., Shamir, N., and Lipman, Y. Invariant and equivariant graph\nnetworks. In 7th International Conference on Learning Representations, ICLR 2019, New\nOrleans, LA, USA, May 6-9, 2019. OpenReview.net, 2019 b. URL\nhttps://openreview.net/forum?id=Syx72jC9tm."
+    },
+    {
+      "bid": "b098",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Morris, C., Ritzert, M., Fey, M., Hamilton, W. L., Lenssen, J. E., Rattan, G., and\nGrohe, M. Weisfeiler and leman go neural: Higher-order graph neural networks. In\nProceedings of the AAAI conference on artificial intelligence, volume 33, pp. 4602–4609,\n2019."
+    },
+    {
+      "bid": "b099",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Morris, C., Rattan, G., and Mutzel, P. Weisfeiler and leman go sparse: Towards scalable\nhigher-order graph embeddings. Advances in Neural Information Processing Systems,\n33:21824–21840, 2020."
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "section": "References",
+      "page": 10,
+      "text": "Murphy, R., Srinivasan, B., Rao, V., and Ribeiro, B. Relational pooling for graph\nrepresentations. In International Conference on Machine Learning, pp. 4663–4673. PMLR,\n2019."
+    },
+    {
+      "bid": "b101",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Papp, P. A. and Wattenhofer, R. A theoretical comparison of graph neural network\nextensions. In International Conference on Machine Learning, pp. 17323–17345. PMLR,\n2022."
+    },
+    {
+      "bid": "b102",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Papp, P. A., Martinkus, K., Faber, L., and Wattenhofer, R. Dropgnn: Random dropouts\nincrease the expressiveness of graph neural networks. Advances in Neural Information\nProcessing Systems, 34:21997–22009, 2021."
+    },
+    {
+      "bid": "b103",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Qian, C., Rattan, G., Geerts, F., Niepert, M., and Morris, C. Ordered subgraph\naggregation networks. Advances in Neural Information Processing Systems, 35:21030–21045,\n2022."
+    },
+    {
+      "bid": "b104",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Sato, R. A survey on the expressive power of graph neural networks. arXiv preprint\narXiv:2003.04078, 2020."
+    },
+    {
+      "bid": "b105",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Wang, H., Wang, Y., Zhou, Z., Ji, X., Gong, D., Zhou, J., Li, Z., and Liu, W. Cosface:\nLarge margin cosine loss for deep face recognition. In Proceedings of the IEEE\nconference on computer vision and pattern recognition, pp. 5265–5274, 2018 a."
+    },
+    {
+      "bid": "b106",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Wang, H., Zhang, F., Wang, J., Zhao, M., Li, W., Xie, X., and Guo, M. Ripplenet:\nPropagating user preferences on the knowledge graph for recommender systems. In\nProceedings of the 27th ACM international conference on information and knowledge\nmanagement, pp. 417–426, 2018 b."
+    },
+    {
+      "bid": "b107",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Weisfeiler, B. and Leman, A. The reduction of a graph to canonical form and the algebra\nwhich appears therein. nti, Series, 2(9):12–16, 1968."
+    },
+    {
+      "bid": "b108",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Xu, K., Hu, W., Leskovec, J., and Jegelka, S. How powerful are graph neural networks? In\n7th International Conference on Learning Representations, ICLR 2019, New Orleans, LA,\nUSA, May 6-9, 2019, Conference Track Proceedings. OpenReview.net, 2019. URL\nhttps://openreview.net/forum?id=ryGs6iA5Km."
+    },
+    {
+      "bid": "b109",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Ying, C., Cai, T., Luo, S., Zheng, S., Ke, G., He, D., Shen, Y., and Liu, T.-Y. Do\ntransformers really perform badly for graph representation? Advances in Neural\nInformation Processing Systems, 34:28877–28888, 2021."
+    },
+    {
+      "bid": "b110",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "You, J., Gomes-Selman, J. M., Ying, R., and Leskovec, J. Identity-aware graph neural\nnetworks. In Proceedings of the AAAI conference on artificial intelligence, volume 35,\npp. 10737–10745, 2021."
+    },
+    {
+      "bid": "b111",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhang, B., Feng, G., Du, Y., He, D., and Wang, L. A complete expressiveness hierarchy\nfor subgraph GNNs via subgraph weisfeiler-lehman tests. In Krause, A., Brunskill, E.,\nCho, K., Engelhardt, B., Sabato, S., and Scarlett, J. (eds.), Proceedings of the 40th\nInternational Conference on Machine Learning, volume 202 of Proceedings of Machine\nLearning Research, pp. 41019–41077. PMLR, 23–29 Jul 2023 a. URL\nhttps://proceedings.mlr.press/v202/zhang23k.html."
+    },
+    {
+      "bid": "b112",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhang, B., Luo, S., Wang, L., and He, D. Rethinking the expressive power of gnns via\ngraph biconnectivity. In The Eleventh International Conference on Learning\nRepresentations, 2023 b."
+    },
+    {
+      "bid": "b113",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhang, B., Gai, J., Du, Y., Ye, Q., He, D., and Wang, L. Beyond weisfeiler-lehman: A\nquantitative framework for gnn expressiveness, 2024."
+    },
+    {
+      "bid": "b114",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhang, M. and Li, P. Nested graph neural networks. Advances in Neural Information\nProcessing Systems, 34:15734–15747, 2021."
+    },
+    {
+      "bid": "b115",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhao, L., Jin, W., Akoglu, L., and Shah, N. From stars to subgraphs: Uplifting any GNN\nwith local structure awareness. In International Conference on Learning Representations,\n2022 a. URL https://openreview.net/forum?id=Mspk_WYKoEH."
+    },
+    {
+      "bid": "b116",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhao, L., Shah, N., and Akoglu, L. A practical, progressively-expressive gnn. Advances\nin Neural Information Processing Systems, 35:34106–34120, 2022 b."
+    },
+    {
+      "bid": "b117",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "Zhou, J., Cui, G., Hu, S., Zhang, Z., Yang, C., Liu, Z., Wang, L., Li, C., and Sun, M.\nGraph neural networks: A review of methods and applications. AI open, 1:57–81, 2020."
+    },
+    {
+      "bid": "b118",
+      "kind": "text",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "text": "In this section, we introduce the relationship between four types of regular graphs. The\ninclusion relations of them are shown in Figure 4, but their difficulty relations and\ninclusion relations are not consistent."
+    },
+    {
+      "bid": "b119",
+      "kind": "caption",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "label": "Figure 4",
+      "text": "Regular graphs relationship"
+    },
+    {
+      "bid": "b120",
+      "kind": "text",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "text": "A graph is deemed a regular graph when all of its vertices possess an identical degree.\nIf a regular graph, with $v$ vertices and degree $k$, satisfies the additional\nconditions wherein any two adjacent vertices share $\\lambda$ common neighbors, and any\ntwo non-adjacent vertices share $\\mu$ common neighbors, it is categorized as a strongly\nregular graph. Hence, it can be represented as srg$(v, k, \\lambda, \\mu)$, denoting its\nfour associated parameters. It is worth mentioning that the diameter of a connected\nstrongly regular graph is always 2 [Brouwer et al., 2012]."
+    },
+    {
+      "bid": "b121",
+      "kind": "text",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "text": "Regular graphs and strongly regular graphs find wide application in expressiveness\nanalysis. The difficulty of strongly regular graphs surpasses that of general regular\ngraphs due to the imposition of additional requirements. Notably, the simplest strongly\nregular graphs with identical parameters (srg$(16,6,2,2)$) are exemplified by the\nShrikhande graph and the $4\\times 4$-Rook's graph, as depicted in Figure 2(c)."
+    },
+    {
+      "bid": "b122",
+      "kind": "text",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "text": "Both 4-vertex condition graphs and distance regular graphs introduce heightened\ncomplexities, albeit in opposing directions. A 4-vertex condition graph is a strongly\nregular graph with an additional property that mandates the determination of the number\nof edges between the common neighbors of two vertices based on their connectivity\n[Brouwer et al., 2023]. Conversely, distance regular graphs expand upon the definition\nof strongly regular graphs by specifying that for any two vertices $v$ and $w$, the\ncount of vertices at a distance $j$ from $v$ and at a distance $k$ from $w$ relies\nsolely on $j$, $k$, and the distance between $v$ and $w$. Notably, a distance regular\ngraph with a radius of $2$ is equivalent to a strongly regular graph."
+    },
+    {
+      "bid": "b123",
+      "kind": "text",
+      "section": "A Details on Regular Graphs",
+      "page": 12,
+      "text": "The 4-vertex condition graph has yet to be explored in previous research endeavors.\nSimilarly, instances of distance regular graphs are relatively scarce and analyzing them\nthrough examples proves to be challenging. To encourage further research in these\ndomains, we have incorporated them into BREC."
+    },
+    {
+      "bid": "b124",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 12,
+      "text": "In this section, we present the concept of node features and edge features in graphs."
+    },
+    {
+      "bid": "b125",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 12,
+      "text": "We commence by providing the definition of graphs using an adjacency matrix\nrepresentation. Consider a graph where the node features are represented by a\n$d_n$-dimensional vector, and the edge features are represented by a $d_e$-dimensional\nvector. This graph can be denoted as ${\\mathcal{G}} = ({\\text{\\sffamily\\bfseries\nV}}({\\mathcal{G}}), {\\text{\\sffamily\\bfseries E}}({\\mathcal{G}}))$, where\n${\\text{\\sffamily\\bfseries V}}({\\mathcal{G}}) \\in \\mathbb{R}^{n \\times d_n}$ represents\nthe node features, and ${\\text{\\sffamily\\bfseries E}}({\\mathcal{G}}) \\in \\mathbb{R}^{n\n\\times n \\times (d_e+1)}$ represents the edge features, with $n$ being the number of\nnodes in the graph. The adjacency matrix of the graph is denoted as\n${\\text{\\sffamily\\bfseries A}}({\\mathcal{G}}) \\in \\mathbb{R}^{n \\times n} =\n{\\text{\\sffamily\\itshape E}}({\\mathcal{G}})_{:,:,(d_e+1)}$, where\n${\\text{\\sffamily\\bfseries A}}({\\mathcal{G}})_{i, j} = 1$ if $(i, j) \\in\n\\mathbb{E}({\\mathcal{G}})$ (i.e., if nodes $i$ and $j$ are connected by an edge),\notherwise ${\\text{\\sffamily\\itshape A}}({\\mathcal{G}})_{i, j} = 0$. The feature of node\n$i$ is represented by ${\\text{\\sffamily\\itshape V}}({\\mathcal{G}})_{i, :}$, and the\nfeature of edge $(i, j)$ is represented by ${\\text{\\sffamily\\itshape\nE}}({\\mathcal{G}})_{i, j, 1:d_e}$. The permutation (or reindexing) of ${\\mathcal{G}}$ is\ndenoted as ${\\mathcal{G}}^{\\pi} = ({\\text{\\sffamily\\bfseries V}}({\\mathcal{G}}),\n{\\text{\\sffamily\\bfseries E}}({\\mathcal{G}}))$ with permutation $\\pi : [n] \\rightarrow\n[n]$, such that ${\\text{\\sffamily\\itshape V}}({\\mathcal{G}})_{i,:} =\n{\\text{\\sffamily\\itshape V}}({\\mathcal{G}})_{\\pi(i),:}$ and ${\\text{\\sffamily\\itshape\nE}}({\\mathcal{G}})_{i,j,:} = {\\text{\\sffamily\\itshape\nE}}({\\mathcal{G}})_{\\pi(i),\\pi(j),:}$."
+    },
+    {
+      "bid": "b126",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 12,
+      "text": "Next, we explore the utilization of features. It is evident that incorporating node\nfeatures during initialization and edge features during message passing can enhance the\nperformance of GNNs, given appropriate hyperparameters and training. However, we should\nconsider whether features can truly represent graph structures or provide additional\nexpressiveness. Let us categorize features into two types."
+    },
+    {
+      "bid": "b127",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 13,
+      "text": "The first type involves fully utilizing the original features, such as distances to\nother nodes or spectral embeddings. While using these features can aid GNNs in solving\nGraph Isomorphism (GI) problems, this type of feature requires a dedicated design to\neffectively utilize them. For instance, if we aim to recognize a 6-cycle in a graph, we\ncan manually identify the cycle and assign distinct features to each node within the\ncycle. In this way, the GNN can recognize the cycle by aggregating the six distinctive\nfeatures. However, the injecting strategy influences expressiveness and requires further\nanalysis. Utilizing distance can also enhance expressiveness but also need a suitable\ndesign (like subgraph distance encoding and SPD-WL)."
+    },
+    {
+      "bid": "b128",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 13,
+      "text": "The second type entails incorporating additional features, such as manually selected\nnode identifiers. it is important to note that this improvement stems from reduced\ndifficulty rather than increased expressiveness. For instance, given a pair of\nnon-isomorphic graphs with high similarity, we can manually find the components causing\nthe distinguishing difficulty and assign identifiers to help models overcome them.\nHowever, this process is generally unavailable in practice."
+    },
+    {
+      "bid": "b129",
+      "kind": "text",
+      "section": "B Node Features",
+      "page": 13,
+      "text": "In summary, we can conclude that features have the potential to introduce\nexpressiveness, but this should be accomplished through model design rather than relying\nsolely on the dataset. In the case of BREC, a dataset created specifically for testing\nexpressiveness, we do not include additional meaningful features. Instead, we employ the\nsame vector for all node features and edge features and adhere to specific model\nsettings to incorporate graph-specific features, such as the distance between nodes in\ndistance encoding based models."
+    },
+    {
+      "bid": "b130",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "This section briefly introduces the WL algorithm and two high-order variants."
+    },
+    {
+      "bid": "b131",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "The 1-WL algorithm, short for \"1-Weisfeiler-Lehman,\" is an initial version of the WL\nalgorithm. It serves as a graph isomorphism algorithm and can be employed to generate a\ndistinctive label for each graph."
+    },
+    {
+      "bid": "b132",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "In the 1-WL algorithm, every node in the graph maintains a state or color, which\nundergoes refinement during each iteration by incorporating information from the states\nof its neighboring nodes. As the algorithm progresses, the graph representation evolves\ninto a multiset of node states, ultimately converging to a final representation."
+    },
+    {
+      "bid": "b133",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "To circumvent these examples, researchers have devised a technique to augment each node\nin the 1-WL test, resulting in the development of the $k$-WL test [Babai & Kucera,\n1979]. The $k$-dimensional Weisfeiler-Lehman test expands the scope of the test to\nconsider colorings of k-tuples of nodes instead of individual nodes. This extension\nallows for a more comprehensive analysis of graph structures and assists in overcoming\nthe limitations posed by certain examples."
+    },
+    {
+      "bid": "b134",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "In addition to the $k$-WL test, Cai et al. (1989) proposed an alternative WL test\nalgorithm that also extends to $k$-tuples. This variant is commonly referred to as the\n$k$-FWL ($k$-folklore-WL) test. The $k$-FWL test differs from the $k$-WL test in terms\nof how neighbors are defined and the order in which aggregation is performed on tuples\nand multisets."
+    },
+    {
+      "bid": "b135",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "There are three notable results associated with these tests: • [1] 1-WL = 2-WL • [2]\n$k$-WL $>$ $(k-1)$-WL, $(k>2)$ • [3] $(k-1)$-FWL = $k$-WL"
+    },
+    {
+      "bid": "b136",
+      "kind": "text",
+      "section": "C WL Algorithm",
+      "page": 13,
+      "text": "More details can be found in Sato (2020); Huang & Villar (2021)."
+    },
+    {
+      "bid": "b137",
+      "kind": "text",
+      "section": "D Circulant Skip Links (CSL) Graphs",
+      "page": 13,
+      "text": "A CSL graph is defined as follows: Let $r$ and $m$ be co-prime natural numbers with $r <\nm-1$. ${\\mathcal{G}}(m, r) = ({\\mathbb{V}},\\mathbb{E})$ is an undirected 4-regular graph\nwith ${\\mathbb{V}}=[m]$, where the edges form a cycle and include skip links.\nSpecifically, for the cycle, $(j, j+1) \\in \\mathbb{E}$ for $j \\in [m-1]$, and $(m, 1)\n\\in \\mathbb{E}$. For the skip links, the sequence is recursively defined as $s_1=1$,\n$s_{i+1}=(s_i+r)~\\text{mod}~m + 1$, and $(s_i, s_{i+1}) \\in \\mathbb{E}$ for any $i \\in\n\\mathbb{N}$. Two Sample graphs with $m=10, r=2~or~3$ are shown in Fig 1(b)."
+    },
+    {
+      "bid": "b138",
+      "kind": "text",
+      "section": "D Circulant Skip Links (CSL) Graphs",
+      "page": 13,
+      "text": "In the CSL dataset, 10 CSL graphs with $m=41$ and $r={2,3,4,5,6,9,11,12,13,16}$ are\ngenerated. Thus resulting in 10 non-isomorphic but 1-WL-indistinguishable graphs."
+    },
+    {
+      "bid": "b140",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "In this section, we revisit definitions of the four GNN extensions as proposed by Papp &\nWattenhofer (2022)."
+    },
+    {
+      "bid": "b139",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "$k$-WL hierarchy ($k$-WL). The same as $k$-dimensional Weisfeiler-Leman algorithm."
+    },
+    {
+      "bid": "b141",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "Substructure-counting ($S_k$). Let us define an $S_k$ GNN as follows: we assume that\nthere is a preprocessing phase where for each $k' \\in \\{1, 2, ..., k\\}$, we consider\nevery different connected graph ${\\mathcal{G}}$ on $k'$ nodes (up to isomorphism), and\nwe count the number of times this graph ${\\mathcal{G}}'$ appears as an induced subgraph\nsuch that $u$ is one of the nodes of ${\\mathcal{G}}'$. We add these numbers as new\nfeatures to each node $u$ in the graph, and then we run a standard GNN on the graph with\nthese extended features."
+    },
+    {
+      "bid": "b142",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "$k$-hop-subgraph ($N_k$). We assume that there is a mapping from all possible induced\n$k$-hop neighborhoods (that is, all graphs of radius at most $k$ up to isomorphism) to\nthe real numbers, and each node $u$ is equipped with this number as an extra feature in\na preprocessing step. This is then followed by regular message passing (i.e. a standard\nGNN) for enough rounds."
+    },
+    {
+      "bid": "b143",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "node-marking ($M_k$). We define $M_k$ as the GNN which combines a standard GNN run over\nall distinct $k'$-markings of $u$, for every $k' \\in \\{0, 1, ..., k\\}$. That is, $M_k$\nconsiders every version of the $d$-hop neighborhood around $u$ obtained by marking at\nmost $k$ distinct nodes, computes an embedding for $u$ with the same GNN in each case,\nand then combines these into a final embedding for $u$."
+    },
+    {
+      "bid": "b144",
+      "kind": "text",
+      "section": "E GNN Extensions",
+      "page": 14,
+      "text": "Extension graphs are generated by comparing various GNN extensions with specific\nexamples. For a detailed description of the generation process, please refer to Appendix\nP."
+    },
+    {
+      "bid": "b145",
+      "kind": "text",
+      "section": "F BREC Statistics",
+      "page": 14,
+      "text": "Here we give some statistics of the BREC dataset, shown in Figure 5."
+    },
+    {
+      "bid": "b146",
+      "kind": "caption",
+      "section": "F BREC Statistics",
+      "page": 14,
+      "label": "Figure 5",
+      "text": "BREC Statistics Subfigures: #Nodes Distribution; #Edges Distribution; Diameter Distribution"
+    },
+    {
+      "bid": "b147",
+      "kind": "text",
+      "section": "G Ablation Study on Training and Random Weight",
+      "page": 14,
+      "text": "In this section, we conducted an ablation study to investigate the necessity of\ntraining. By examining the performance degradation resulting from the removal of the\ntraining phase, we confirmed the essential nature of the training process. The results\nare presented in Table 3."
+    },
+    {
+      "bid": "b148",
+      "kind": "text",
+      "section": "H Abliation Study on RPC",
+      "page": 14,
+      "text": "To evaluate the necessity of RPC, we conducted an ablation study to compare it with a\nsimple threshold strategy. The datasets, training parameters, and sample sizes remained\nconstant; the only variable was the evaluation method. We calculated the mean embeddings\nfor two graph sets requiring differentiation and used the L2 norm of their differences\nas the distance metric. We then compared the outcomes using various threshold levels,\nwith the results detailed in Table 4."
+    },
+    {
+      "bid": "b149",
+      "kind": "text",
+      "section": "H Abliation Study on RPC",
+      "page": 14,
+      "text": "The configuration 'Different_1E-4' indicates that two distinct sets of graphs are\ndifferentiated with a threshold of 1E-4; the number associated with this configuration\nreflects the count of successfully distinguished graph pairs. Conversely, 'Same_1E-4'\napplies to graph sets from identical graphs with the same threshold. Here, a result of 0\nwould imply complete accuracy, as no false positives—incorrectly distinguished pairs—are\nexpected. Under the 'Largest_Threshold' setting, the threshold is determined by the\ngreatest distance among identical graphs and then applied to different graphs to secure\noptimal and trustworthy outcomes. Conversely, in the 'Each_Pair_Threshold'\nconfiguration, a unique threshold for each graph pair is set based on the distance among\nidentical graphs, but this method is still considered undependable. For\nindistinguishable graphs, the distances between identical sets and different sets are\nthought to be from the same statistical distribution. Hence, there is a 50% chance that\nthe distance between identical sets could be greater than that between different sets,\npotentially resulting in erroneous identification. The 'RPC' describes the outcomes when\nusing RPC for evaluations with the same results as in main Table 2."
+    },
+    {
+      "bid": "b150",
+      "kind": "table",
+      "section": "G Ablation Study on Training and Random Weight",
+      "page": 15,
+      "label": "Table 3",
+      "text": "Ablation study on training\nModel   |   Random Performance   |   Training Performance   |   Performance Degradation Compared to Original Results\nNGNN   |   166   |   166   |   0 $\\%$\nDE+NGNN   |   226   |   231   |   2.2 $\\%$\nDS-GNN   |   80   |   222   |   64.0 $\\%$\nDSS-GNN   |   142   |   221   |   35.7 $\\%$\nSUN   |   216   |   223   |   3.1 $\\%$\nSSWL_P   |   224   |   248   |   9.7 $\\%$\nGNN-AK   |   219   |   222   |   1.4 $\\%$\nKP-GNN   |   253   |   275   |   8.0 $\\%$\n$I^2$-GNN   |   267   |   281   |   5.0 $\\%$\nPPGN   |   212   |   233   |   9.0 $\\%$\n$\\delta$-k-LGNN   |   58   |   216   |   73.1 $\\%$\nKC-SetGNN   |   207   |   211   |   1.9 $\\%$\nGSN   |   254   |   254   |   0 $\\%$\nDropGNN   |   8   |   177   |   95.5 $\\%$\nOSAN   |   124   |   148   |   16.2 $\\%$\nGraphormer   |   79   |   79   |   0 $\\%$"
+    },
+    {
+      "bid": "b151",
+      "kind": "table",
+      "section": "H Abliation Study on RPC",
+      "page": 15,
+      "label": "Table 4",
+      "text": "Ablation study on RPC\nModel   |   Different_1E-4   |   Same_1E-4   |   Different_1E-1   |   Same_1E-1   |   Each_Pair_Threshold   |   Largest_Threshold   |   RPC\nNGNN   |   331   |   160   |   191   |   25   |   290   |   161   |   166\nDE+NGNN   |   400   |   214   |   297   |   75   |   322   |   221   |   231\nDS-GNN   |   241   |   88   |   223   |   19   |   260   |   201   |   222\nDSS-GNN   |   247   |   168   |   186   |   41   |   261   |   15   |   221\nSUN   |   263   |   221   |   199   |   48   |   255   |   44   |   223\nSSWL_P   |   255   |   109   |   223   |   0   |   264   |   229   |   248\nGNN-AK   |   234   |   18   |   128   |   0   |   244   |   217   |   222\nKP-GNN   |   304   |   136   |   260   |   9   |   295   |   206   |   275\nI$^2$-GNN   |   336   |   123   |   261   |   0   |   304   |   281   |   281\nPPGN   |   392   |   189   |   339   |   107   |   315   |   0   |   233\n$\\delta$-k-LGNN   |   209   |   0   |   131   |   0   |   245   |   211   |   216\nKC-SetGNN   |   270   |   237   |   211   |   0   |   234   |   211   |   211\nGSN   |   260   |   4   |   254   |   0   |   259   |   254   |   254\nDropGNN   |   400   |   400   |   400   |   400   |   327   |   191   |   177\nOSAN   |   0   |   0   |   0   |   0   |   236   |   1   |   148\nGraphormer   |   0   |   0   |   0   |   0   |   167   |   68   |   79"
+    },
+    {
+      "bid": "b152",
+      "kind": "text",
+      "section": "H Abliation Study on RPC",
+      "page": 16,
+      "text": "The study revealed that a small fixed threshold often leads to unreliable results, as\nshown by the misclassified samples in 'Same_1E-4'. The issue persists with larger\nthresholds and is further compounded by performance decline. Using a specific threshold\nfor each graph pair ('Each_Pair_Threshold') is also unreliable. Certain methods, such as\nDE+NGNN and PPGN, have at times failed to outperform 3-WL. Nevertheless, these methods\nhave demonstrated superior performance to 3-WL, which reliably discriminates between 270\ngraph pairs. While the 'Largest_Threshold' method appears reliable, we noted a decline\nin performance, especially for some models."
+    },
+    {
+      "bid": "b153",
+      "kind": "text",
+      "section": "H Abliation Study on RPC",
+      "page": 16,
+      "text": "In conclusion, our RPC illustrates a clear advantage in providing robust and dependable\nresults with a user-friendly and widely applicable approach, underscoring its\nimportance."
+    },
+    {
+      "bid": "b154",
+      "kind": "caption",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 16,
+      "label": "Figure 6",
+      "text": "RAPC pipeline."
+    },
+    {
+      "bid": "b155",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 16,
+      "text": "In this section, we propose RAPC with an additional stage called adaptive confidence\ninterval based on RPC. Though RPC performs excellently in experiments with a general\ntheoretical guarantee in reliability, with manually setting $\\alpha$. We still want to\nmake the procedure more automated. In addition, we found that the inner fluctuations of\neach pair, i.e. $T^2_{\\text{reliability}}$, vary from pairs. This means some graph\noutputs are more stable than others, and their threshold can be larger than others.\nHowever, it is impossible to manually set the confidence interval ($\\alpha$) for all\npairs, thus, we propose an adaptive confidence interval method to solve this problem.\nThe key idea is to set the threshold according to minimum internal fluctuations."
+    },
+    {
+      "bid": "b156",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 16,
+      "text": "Given a pair of non-isomorphic graphs ${\\mathcal{G}}$ and ${\\mathcal{H}}$ to be tested.\nFor simplicity, we rename ${\\mathcal{G}}$ as ${\\mathcal{G}}_{1}$, ${\\mathcal{H}}$ as\n${\\mathcal{G}}_{2}$. For each graph (${\\mathcal{G}}_{1}$ and ${\\mathcal{G}}_{2}$), we\ngenerate $p$ groups of graphs, with each group containing $2q$ graphs, represented by:\n\\begin{equation} {\\mathcal{G}}_{i, j, k}, ~i \\in [2], ~j \\in [p], ~k \\in [2q].\n\\tag{11}\\end{equation} Similarly, we can calculate $T^2$-statistics for each group ($2p$\ngroups in total): \\begin{equation} T^2_{i, j} = q \\overline{{\\bm{d}}}_{i,j}^{T}\n{\\bm{S}}_{i,j} \\overline{{\\bm{d}}}_{i,j}, ~i \\in [2], ~j \\in [p]. \\tag{12}\\end{equation}\nwhere \\begin{equation} \\begin{aligned} & \\overline{{\\bm{d}}}_{i, j} =\n\\frac{1}{q}\\sum_{k=1}^{q} {\\bm{d}}_{i,j,k}, ~{\\bm{d}}_{i,j,k} = f({\\mathcal{G}}_{i,j,k})\n- f({\\mathcal{G}}_{i,j,k+q}), ~i \\in [2], ~j \\in [p], ~k \\in [q], \\\\ & {\\bm{S}}_{i, j} =\n\\frac{1}{q-1}\\sum_{j=1}^{q}({\\bm{d}}_{i,j,k} - \\overline{{\\bm{d}}}_{i, j})\n({\\bm{d}}_{i,j,k} - \\overline{{\\bm{d}}}_{i, j})^{T}. \\end{aligned}\n\\tag{13}\\end{equation}"
+    },
+    {
+      "bid": "b157",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Similar to major procedure, we can conduct an $\\alpha$-level test of $H_{0}:\\delta =\n\\mathbf{0}$ versus $H_{1}:\\delta \\ne \\mathbf{0}$, it should always accept $H_0$(the GNN\ncannot distinguish them) since the $2q$ graphs in each group are essentially the same.\nAnd $T^2$-statistics should satisfy the: \\begin{equation} T^{2}_{i, j} = q\n\\overline{{\\bm{d}}}_{i,j}^{T} {\\bm{S}}_{i,j} \\overline{{\\bm{d}}}_{i,j} <\n\\frac{(q-1)n}{(q-n)}F_{n,q-n}(\\alpha). \\tag{14}\\end{equation}"
+    },
+    {
+      "bid": "b158",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "If the GNN can distinguish the pair, $T^2_{\\text{test}}$ in major procedure and\n$T^2_{i,j}$ in adaptive confidence interval should satisfy the: \\begin{equation}\nT^{2}_{\\text{test}} > \\frac{(q-1)n}{(q-n)}F_{n,q-n}(\\alpha) > T^{2}_{i, j}, \\forall i\n\\in [2], ~j\\in [p]. \\tag{15}\\end{equation}"
+    },
+    {
+      "bid": "b159",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Thus we set the adaptive confidence interval as $\\text{Threshold} = \\text{Max}_{i \\in\n\\{1,2\\}, ~p\\in\\{1,\\dots,P\\}}\\{T^{2}_{i, p}\\}$. Then we conduct Major Procedure and\nReliability Check based on $\\text{Threshold}$ similar to RPC. The pipeline is shown in\nFig 6."
+    },
+    {
+      "bid": "b160",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "In our analysis of the current evaluation method, we take into account the probabilities\nof false positives and false negatives. Typically, achieving extremely low levels of\nboth probabilities simultaneously is challenging, and there is often a trade-off between\nthem. However, since false positives can undermine the reliability of the methods, we\nprioritize establishing stringent bounds for this type of error. On the other hand,\nfalse negatives are explained in a more intuitive manner, acknowledging their presence\nbut placing greater emphasis on minimizing false positives."
+    },
+    {
+      "bid": "b161",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Regarding false positives, we give the following theorem."
+    },
+    {
+      "bid": "b162",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Theorem I.1: The false positive rate with adaptive confidence interval is\n$\\frac{1}{2^{2P}}$."
+    },
+    {
+      "bid": "b163",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Proof I: We first define false positives more formally. False positives mean the GNN $f$\ncannot distinguish ${\\mathcal{G}}$ and ${\\mathcal{H}}$, but we reject $H_0$ and accept\n$H_1$. $f$ cannot distinguish ${\\mathcal{G}}$ and ${\\mathcal{H}}$ means\n$f({\\mathcal{G}}) = f({\\mathcal{H}}) = f({\\mathcal{G}}^{\\pi}) \\sim\n\\mathcal{N}({\\bm{\\mu}}_{{\\mathcal{G}}}, {\\bm{\\Sigma}}_{{\\mathcal{G}}})$. Since\n${\\bm{d}}_{i}$ in major procedure and ${\\bm{d}}_{i,j,k}$ in adaptive confidence interval\nare derived from paired comparison by same function outputs, i.e., from\n$f({\\mathcal{G}})$ and $f({\\mathcal{H}})$, and from $f({\\mathcal{G}})$ and\n$f({\\mathcal{G}}^{\\pi})$, respectively. ${\\bm{d}}_{i}$ and ${\\bm{d}}_{i,j,k}$ should\nfollow the same distribution, leading that $T^2_{\\text{test}}$ and $T^2_{i, j}$ are\nindependently random variables following the same distribution. Thus\n$P(T^2_{\\text{test}} > T^2_{i, j}) = \\frac{1}{2}$. Then we can calculate the probability\nof false positives as \\begin{equation} P(\\textit{Rejecting} ~H_{0}) =\nP(T^2_{\\text{test}} > \\textit{Threshold} = \\textit{Max}_{i \\in [2], ~j\\in\n[p]}\\{T^{2}_{i, j}\\}) = \\frac{1}{2^{2p}}. \\tag{16}\\end{equation} Thus we proof theorem\nI.1."
+    },
+    {
+      "bid": "b164",
+      "kind": "text",
+      "section": "I RAPC: a Reliable and Adaptive Evaluation Method",
+      "page": 17,
+      "text": "Regarding false negatives, we propose the following explanation. A small threshold can\ndecrease the false negative rate. Thus without compromising the rest of the theoretical\nanalysis, we give the minimum value of the threshold. Equation 14 introduces a minimum\nthreshold restriction. We obtain the threshold strictly based on it by taking the\nmaximum value, which is the theoretical minimum threshold that minimizes the false\nnegative rate."
+    },
+    {
+      "bid": "b165",
+      "kind": "text",
+      "section": "J Subgraph GNNs",
+      "page": 17,
+      "text": "In this section, we discuss settings for subgraph GNN models. The most important setting\nis the subgraph radius. As discussed before, a larger radius can capture more structural\ninformation, increasing the model's expressiveness. However, it will include more\ninvalid information, making reaching the theoretical upper bound harder. Thus we need to\nfind a balance between the two."
+    },
+    {
+      "bid": "b166",
+      "kind": "text",
+      "section": "J Subgraph GNNs",
+      "page": 17,
+      "text": "To achieve this, we first explore the maximum structural information that can be\nobtained under a given radius. Following Papp & Wattenhofer (2022), we implement $N_{k}$\nmethod, which embeds the isomorphic type of $k$-hop subgraph when initializing. This\nmethod is only available in the theoretical analysis as one can not solve the GI problem\nby manually giving graph isomorphic type. We mainly use it as a general expressiveness\nupper bound of subgraph GNNs. The performance of $N_{k}$ on BREC is shown in Table 5.\nActually, $N_{3}$ already successfully distinguishes all graphs except for CFI graphs.\n$k=6$ is an important threshold as $N_{k}$ outperforms 3-WL (expressiveness upper bound\nfor most subgraph GNNs [Frasca et al., 2022; Zhang et al., 2023a]) in all types of\ngraphs. An interesting discovery is that increasing the radius does not always lead to\nexpressiveness increasing as expected. This is caused by the fact that we only encode\nthe exact $k$-hop subgraph instead of 1 to $k$-hop subgraphs. This phenomenon is similar\nto subgraph GNNs, revealing the advantages of using distance encoding."
+    },
+    {
+      "bid": "b167",
+      "kind": "table",
+      "section": "J Subgraph GNNs",
+      "page": 18,
+      "label": "Table 5",
+      "text": "A general theoretical expressiveness upper bound of subgraph with radius $k$\nRadius   |   1   |   2   |   3   |   4   |   5   |   6   |   7   |   8   |   9   |   10\n#Accurate on BREC   |   252   |   298   |   300   |   327   |   326   |   385   |   398   |   398   |   399   |   400"
+    },
+    {
+      "bid": "b169",
+      "kind": "table",
+      "section": "K $k$-WL Hierarchy GNNs",
+      "page": 18,
+      "label": "Table 6",
+      "text": "The performance of 3-WL with different iteration times\nIterations   |   1   |   2   |   3   |   4   |   5\n#Accurate on BREC   |   193   |   209   |   217   |   264   |   270"
+    },
+    {
+      "bid": "b168",
+      "kind": "text",
+      "section": "J Subgraph GNNs",
+      "page": 18,
+      "text": "We then test the subgraph GNNs' radii by increasing them until reaching the best\nperformance, which is expected to be a perfect balance. For some methods, radius$=6$ is\nthe best selection, which is consistent with the theory. The exceptions are NGNN,\nNGNN+DE, KPGNN, I$^2$-GNN and SSWL_P. NGNN directly uses an inner GNN to calculate\nsubgraph representation, whose expressiveness is restricted by the inner GNN. As the\nsubgraph radius increases, though the subgraph contains information, the simple inner\nGNN can hardly give a correct representation. That's why radius$=1$ is the best setting\nfor NGNN. NGNN+DE and I$^2$-GNN add distance encodings, making the subgraph with a large\nradius can always clearly extract a subgraph with a small radius. Therefore, a large\nradius$=8$ is available. KPGNN utilizes a similar setting by incorporating distance to\nsubgraph representation, and radius$=8$ is also the best setting. KPGNN can also use\ngraph diffusion to replace the shortest path distance. Though graph diffusion\noutperforms some graphs, the shortest path distance is generally a better solution.\nPrevious findings reveal the advantages of using distance, which we hope can be more\nwidely used in further research. SSWL_P achieves better expressiveness with theoretical\nminimum components, making more information available."
+    },
+    {
+      "bid": "b170",
+      "kind": "text",
+      "section": "K $k$-WL Hierarchy GNNs",
+      "page": 18,
+      "text": "In this section, we discuss settings for $k$-WL hierarchy GNN models. $k$-WL algorithm\nrequires a converged tuple embedding distribution for GI. However, $k$-WL hierarchy GNNs\ndo not have the definition of converging. It will output the final embeddings after a\nspecific number of layers, i.e., the iteration times of $k$-WL. Thus we need to give a\nsuitable number of layers where the $k$-WL converged after the number of iteration\ntimes. In theory, increasing the number of layers always leads to a non-decreasing\nexpressiveness, since the converged distribution will not change furthermore. However,\nmore layers may cause over-smoothing, leading to worse performance in practice."
+    },
+    {
+      "bid": "b171",
+      "kind": "text",
+      "section": "K $k$-WL Hierarchy GNNs",
+      "page": 18,
+      "text": "To keep a balance, we utilize similar methods for subgraph GNNs. We first analyze the\niteration times of $3$-WL, shown in Table 6. One can see $6$ iteration times are enough\nfor all types of graphs. Then we increase the layers of $k$-WL GNNs until reaching the\nbest performance. We finally set 5 layers for PPGN, 4 layers for KCSet-GNN and 6 layers\nfor $\\delta$-k-LGNN."
+    },
+    {
+      "bid": "b172",
+      "kind": "text",
+      "section": "L Substructure-based GNNs",
+      "page": 18,
+      "text": "In this section, we discuss the performance of substructure-based GNN models.\nSpecifically, we focus on the GSN (Graph Substructure Network) model proposed by\nBouritsas et al. (2022), which offers a straightforward neural network implementation,\ndenoted as GSN-v, of the $S_k$ substructure. Additionally, we introduce GSN-e, a\nslightly stronger version of GSN-v that incorporates features on edges instead of just\nnodes."
+    },
+    {
+      "bid": "b173",
+      "kind": "text",
+      "section": "L Substructure-based GNNs",
+      "page": 18,
+      "text": "Experimental results presented in Table 7 demonstrate that GSN-v achieves a perfect\nmatch with the performance of $S_k$. Furthermore, GSN-e outperforms GSN-v, indicating\nsuperior performance when edge features are included."
+    },
+    {
+      "bid": "b174",
+      "kind": "table",
+      "section": "L Substructure-based GNNs",
+      "page": 19,
+      "label": "Table 7",
+      "text": "Substructure-based model performance on BREC\nModel   |   Basic Graphs (60) / Number   |   Basic Graphs (60) / Accuracy   |   Regular Graphs (140) / Number   |   Regular Graphs (140) / Accuracy   |   Extension Graphs (100) / Number   |   Extension Graphs (100) / Accuracy   |   CFI Graphs (100) / Number   |   CFI Graphs (100) / Accuracy   |   Total (400) / Number   |   Total (400) / Accuracy\n$S_3$   |   52   |   86.7%   |   48   |   34.3%   |   5   |   5%   |   0   |   0%   |   105   |   26.2%\n$S_4$   |   60   |   100%   |   99   |   70.7%   |   84   |   84%   |   0   |   0%   |   243   |   60.8%\nGSN-v(k=3)   |   52   |   86.7%   |   48   |   34.3%   |   5   |   5%   |   0   |   0%   |   105   |   26.2%\nGSN-v(k=4)   |   60   |   100%   |   99   |   70.7%   |   84   |   84%   |   0   |   0%   |   243   |   60.8%\nGSN-e(k=3)   |   59   |   98.3%   |   48   |   34.3%   |   52   |   52%   |   0   |   0%   |   159   |   39.8%\nGSN   |   60   |   100%   |   99   |   70.7%   |   95   |   95%   |   0   |   0%   |   254   |   63.5%"
+    },
+    {
+      "bid": "b175",
+      "kind": "table",
+      "section": "M Random GNNs",
+      "page": 19,
+      "label": "Table 8",
+      "text": "The performance of DropGNN with different sample numbers\n#Samples   |   100   |   200   |   400   |   800   |   1200   |   1600\n#Accurate on BREC   |   177   |   222   |   242   |   253   |   260   |   OOM"
+    },
+    {
+      "bid": "b176",
+      "kind": "text",
+      "section": "M Random GNNs",
+      "page": 19,
+      "text": "In this section, we delve into the settings for random GNNs. Random GNNs leverage\nsamples from graphs using specific strategies, and both the number of samples and the\nsampling strategies have an impact on performance."
+    },
+    {
+      "bid": "b177",
+      "kind": "text",
+      "section": "M Random GNNs",
+      "page": 19,
+      "text": "For DropGNN, the sampling strategy revolves around a relatively straightforward approach\nof deleting nodes. As for the number of samples, it is recommended to set it to the\naverage number of nodes in the dataset. In our reported results, we set the number of\nsamples to 100, which aligns with the average number of nodes. The ablation study\nresults on the number of samples can be found in Table 8."
+    },
+    {
+      "bid": "b178",
+      "kind": "text",
+      "section": "M Random GNNs",
+      "page": 19,
+      "text": "Another approach, OSAN, proposes a data-driven method that achieves similar performance\nwith fewer samples. This is achieved by training the model to select diverse samples.\nHowever, it requires an additional training framework and may not necessarily lead to\nimproved performance. In our case, we select the edge-deleting strategy and set the\nnumber of samples to 20."
+    },
+    {
+      "bid": "b179",
+      "kind": "text",
+      "section": "N Tight Bound Expressiveness Measurement",
+      "page": 19,
+      "text": "In this section, we aim to clarify two concepts: “expressiveness upperbound” and\n“expressiveness tight bound.” It is important to differentiate between these two\nconcepts, with the former typically referring to a model whose expressiveness upperbound\nis aligned with a specific hierarchy (e.g., 3-WL), and the latter indicating the precise\nexpressiveness achievable through an implementation. While previous research has\npredominantly focused on the “expressiveness upperbound” due to its connection to other\nframeworks and ease of analysis and comparison, the concept of “expressiveness tight\nbound” has received less attention as it is often considered in isolation from existing\nwork."
+    },
+    {
+      "bid": "b180",
+      "kind": "text",
+      "section": "N Tight Bound Expressiveness Measurement",
+      "page": 19,
+      "text": "Nevertheless, a tight bound can offer significant benefits within our benchmark, serving\nas a universal framework for evaluating and comparing all results. To address this gap,\nwe have collected the exact theoretical approximations of various models and initially\nimplemented them to improve the understanding of expressiveness, as shown in Table 9."
+    },
+    {
+      "bid": "b181",
+      "kind": "text",
+      "section": "N Tight Bound Expressiveness Measurement",
+      "page": 19,
+      "text": "For SWL, GSWL, and SSWL, we recommend referencing the paper by Zhang et al. (2023a).\nWhen referring to “unlimited,” we are discussing OSAN utilizing a random edge deletion\nstrategy, which theoretically offers unlimited expressiveness but is challenging to\nachieve in practical applications. In the context of $S_4$ on the edge, we are\ndescribing the process of incorporating substructure information into edges and\nutilizing the 1-WL algorithm. As for NGNN-WL, KPGNN-WL, $I^2$-GNN-WL, LWL-Plus, and\nKC-SetWL, we are referring to enhancing the original models by replacing model layers\nwith appropriate multiset and hash functions"
+    },
+    {
+      "bid": "b183",
+      "kind": "table",
+      "section": "N Tight Bound Expressiveness Measurement",
+      "page": 20,
+      "label": "Table 9",
+      "text": "Tight bound expressiveness\nModel   |   Expressiveness Tight Bound   |   Theoretical Performance   |   Practical Performance\nNGNN   |   NGNN-WL with $k = 1$   |   167   |   166\nDE+NGNN   |   DENGNN-WL with $k = 8$   |   247   |   231\nDS-GNN   |   SWL(VS) with $k = 6$   |   243   |   222\nDSS-GNN   |   GSWL(VS) with $k = 6$   |   232   |   221\nSUN   |   GSWL(VS) with $k = 6$   |   232   |   223\nSSWL_P   |   SSWL(VS) with $k = 8$   |   262   |   258\nGNN-AK   |   GSWL(VS) with $k = 6$   |   232   |   222\nKP-GNN   |   KPGNN-WL with $k = $8   |   291   |   275\n$I^2$-GNN   |   $I^2$-GNN-WL   |   301   |   281\nPPGN   |   3-WL   |   270   |   233\n$\\delta$-k-LGNN   |   LWL-Plus   |   267   |   216\nKC-SetGNN   |   KC-SetWL   |   213   |   211\nGSN   |   $S_4$ on edge   |   254   |   254\nDropGNN   |   $M_1$   |   251   |   177\nOSAN   |   Unlimited   |   400   |   148\nGraphormer   |   SPD-WL   |   83   |   79"
+    },
+    {
+      "bid": "b184",
+      "kind": "table",
+      "section": "O Experiment Settings",
+      "page": 20,
+      "label": "Table 10",
+      "text": "Model hyperparameters\nModel   |   Radius   |   Layers   |   Inner dim   |   Learning rate   |   Weight decay   |   Batch size   |   Epoch   |   Early stop threshold\nNGNN   |   1   |   6   |   16   |   $1e-4$   |   $1e-5$   |   32   |   20   |   0.01\nDE+NGNN   |   8   |   6   |   128   |   $1e-4$   |   $1e-5$   |   32   |   30   |   0.01\nDS-GNN   |   6   |   10   |   32   |   $1e-4$   |   $1e-5$   |   32   |   30   |   0\nDSS-GNN   |   6   |   9   |   32   |   $1e-4$   |   $1e-4$   |   32   |   20   |   0.01\nSUN   |   6   |   9   |   32   |   $1e-4$   |   $1e-4$   |   32   |   20   |   0.01\nSSWL_P   |   8   |   8   |   64   |   $1e-5$   |   $1e-5$   |   8   |   20   |   0.1\nGNN-AK   |   6   |   4   |   32   |   $1e-4$   |   $1e-4$   |   32   |   10   |   0.1\nKP-GNN   |   8   |   8   |   32   |   $1e-4$   |   $1e-4$   |   32   |   20   |   0.3\nI$^2$GNN   |   8   |   5   |   32   |   $1e-5$   |   $1e-4$   |   16   |   20   |   0.2\nPPGN   |   /   |   5   |   32   |   $1e-4$   |   $1e-4$   |   32   |   20   |   0.2\n$\\delta$-k-LGNN   |   /   |   6   |   16   |   $1e-4$   |   $1e-4$   |   16   |   20   |   0.2\nKC-SetGNN   |   /   |   4   |   64   |   $1e-4$   |   $1e-4$   |   16   |   15   |   0.3\nGSN   |   /   |   4   |   64   |   $1e-4$   |   $1e-5$   |   16   |   20   |   0.1\nDropGNN   |   /   |   10   |   16   |   $1e-3$   |   $1e-5$   |   16   |   100   |   0\nOSAN   |   /   |   8   |   64   |   $1e-3$   |   $1e-5$   |   16   |   40   |   0\nGraphormer   |   /   |   12   |   80   |   $2e-5$   |   0   |   16   |   100   |   0"
+    },
+    {
+      "bid": "b185",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "All experiments were performed on a machine equipped with an Intel Core i9-10980XE CPU,\nan NVIDIA RTX4090 graphics card, and 256GB of RAM."
+    },
+    {
+      "bid": "b182",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "RPC settings. For non-GNN methods, the output results are uniquely determined, and as\nsuch, this part of the experiment does not require RPC. It is worth noting that most\nnon-GNN baselines involve running graph isomorphism testing software on subgraphs, and\nthey mainly serve as theoretical references in our evaluation."
+    },
+    {
+      "bid": "b186",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Regarding GNNs, we employ RPC with $q=32$ and $d=16$ to evaluate their performance.\nConsidering a confidence level of $\\alpha=0.95$, which is a typical setting in\nstatistics, the threshold should be set to $\\frac{(q-1)d}{(q-d)}F_{d, q-d}(\\alpha) =\n31F_{16,16}(0.95) = 72.34$."
+    },
+    {
+      "bid": "b187",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "To ensure robustness, we repeat all evaluation methods ten times using different seeds\nselected from the set $\\{100,200,\\dots,1000\\}$. We consider the final results reliable\nonly if the model passes the Reliability Check for all graphs with any seed, meaning\nthat the quantification of the output embedding distance between isomorphic pairs is\nalways smaller than the threshold. The reported results are selected as the best results\nrather than the average, as we aim to explore the upper bound of expressiveness."
+    },
+    {
+      "bid": "b188",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Training settings. We employ a Siamese network design and utilize the cosine similarity\nloss function. Another commonly used loss function is contrastive loss [Hadsell et al.,\n2006], which directly calculates the difference between two outputs. However, we opt for\ncosine similarity loss due to its advantage of measuring output difference under the\nsame scale through normalization. This approach prevents model outputs from being\nexcessively amplified, which could otherwise magnify minor precision errors and treat\nthem as differentiated results of the model."
+    },
+    {
+      "bid": "b189",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "We use the Adam optimizer with a learning rate searched from $\\{1e-3, 1e-4, 1e-5\\}$,\nweight decay selected from $\\{1e-3, 1e-4, 1e-5\\}$, and batch size chosen from $\\{8, 16,\n32\\}$. Graphormer, on the other hand, follows the original training settings on ZINC."
+    },
+    {
+      "bid": "b190",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "We incorporate an early stopping strategy, which halts training when the loss reaches a\nsmall value. While for random GNNs, we do not utilize early stopping. The maximum number\nof epochs is typically set to around 20 since the model can often distinguish a pair\nrelatively quickly."
+    },
+    {
+      "bid": "b191",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Model hyperparameters. The most crucial hyperparameters related to expressiveness, such\nas the subgraph radius for subgraph GNNs and the number of layers for $k$-WL hierarchy\nGNNs, are determined through theoretical analysis, as outlined in Appendix J and K.\nThese hyperparameters have a direct impact on the expressiveness of the models."
+    },
+    {
+      "bid": "b192",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Other hyperparameters also implicitly influence expressiveness. We generally adopt the\nsame settings as previous expressiveness datasets, with two exceptions: inner embedding\ndimension and batch normalization."
+    },
+    {
+      "bid": "b193",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "The inner embedding dimension reflects the model's capacity. For smaller and simpler\nexpressiveness datasets used in the past, a small embedding dimension has been\nsufficient. However, the appropriate embedding dimension for BREC is unknown, so we\ngenerally conduct a search within the range of ${16, 32, 64, 128}$."
+    },
+    {
+      "bid": "b194",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Additionally, we utilize batch normalization for all models, even though it may not have\nbeen used in all previous models. Batch normalization helps control the outputs within a\nsuitable range, which can be beneficial for distinguishing graph pairs."
+    },
+    {
+      "bid": "b195",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "The detailed hyperparameter settings for each method are provided in Table 10."
+    },
+    {
+      "bid": "b196",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "Model Costs. We present the time consumption and model parameter size in Table 11 to\noffer additional information that helps users to better utilize or optimize the models.\nTime consumption is divided into two parts: preprocessing time and evaluation time.\nPreprocessing time refers to the time taken to prepare the dataset, including tasks like\ncomputing substructures or preprocessing subgraphs. Usually, preprocessing occurs once\nduring hyperparameter tuning, except in cases such as when adjustments to the subgraph\nradius are made. Evaluation time denotes the time required to assess each particular\ncombination of hyperparameters."
+    },
+    {
+      "bid": "b197",
+      "kind": "text",
+      "section": "O Experiment Settings",
+      "page": 21,
+      "text": "To address potential memory constraints or prolonged processing times encountered by\nsome methods when handling complex graphs, we have excluded 4-vertex condition graphs\nand 40 pairs of 3-WL-indistinguishable CFI graphs from their evaluation. The time\nconsumption for these methods is indicated as ‘$>K$’, showing that processing time\nexceeds a certain threshold K. The symbol ‘$>>K$’ signifies that only those graphs\ndistinguishable by the 3-WL test have been retained. Consequently, strongly regular\ngraphs, 4-vertex condition graphs, distance-regular graphs, and 40 pairs of\n3-WL-indistinguishable CFI graphs have been removed. By implementing this strategy, we\nguarantee that the performance of the models under evaluation is not overestimated, as\nthey fall behind the discriminative power of the 3-WL test."
+    },
+    {
+      "bid": "b198",
+      "kind": "table",
+      "section": "O Experiment Settings",
+      "page": 22,
+      "label": "Table 11",
+      "text": "Model costs\nModel   |   Preprocess Time(s)   |   Evaluation Time(s)   |   Total Time(s)   |   Parameter Size (KB)\nNGNN   |   516   |   388   |   904   |   14\nDE+NGNN   |   3123   |   1087   |   4200   |   787\nDS-GNN   |   2343   |   3300   |   5643   |   173\nDSS-GNN   |   2343   |   1008   |   3351   |   162\nSUN   |   2343   |   1925   |   4268   |   748\nSSWL_P   |   $>>$644   |   $>>$4085   |   $>>$4729   |   924\nGNN-AK   |   768   |   1048   |   1816   |   4742\nKP-GNN   |   73113   |   873   |   73986   |   366\nI$^2$GNN   |   $>$10460   |   $>$7013   |   $>$17473   |   236\nPPGN   |   47   |   156   |   477   |   90\n$\\delta$-k-LGNN   |   5   |   2532   |   2537   |   62\nKC-SetGNN   |   $>>$118005   |   $>>$5670   |   $>>$123675   |   1416\nGSN   |   $>$5231   |   $>$150   |   $>$5381   |   431\nDropGNN   |   393   |   533   |   926   |   33\nOSAN   |   $<$1   |   187023   |   187023   |   749\nGraphormer   |   $>>$66   |   $>>$13681   |   $>>$13747   |   3667"
+    },
+    {
+      "bid": "b199",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "In this section, we provide an overview of how the graphs in the BREC dataset were\ngenerated."
+    },
+    {
+      "bid": "b200",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "Basic graphs. This category consists of 60 pairs of graphs, each containing 10 nodes. To\ngenerate these graphs, the 1-WL algorithm was applied to all 11.7 million graphs with 10\nnodes, resulting in a hash value for each graph. Among these graphs, 83,074 happened to\nhave identical hash values as others. From this set, 60 pairs of graphs were randomly\nselected."
+    },
+    {
+      "bid": "b201",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "Regular graphs. This category includes 140 pairs of regular graphs. For the 50 simple\nregular graphs, the search was conducted for regular graphs with 6 to 10 nodes, and 50\npairs of regular graphs with the same parameters were randomly selected. For the 50\nstrongly regular graphs, the number of nodes ranged from 16 to 35. The graphs were\nobtained from sources such as http://www.maths.gla.ac.uk/~es/srgraphs.php and\nhttp://users.cecs.anu.edu.au/~bdm/data/graphs.html. For the 20 4-vertex condition\ngraphs, a search was conducted on http://math.ihringer.org/srgs.php, and the simplest 20\npairs of 4-vertex condition graphs with the same parameters were selected. For the 20\ndistance regular graphs, a search was performed on https://www.distanceregular.org/, and\nthe simplest 20 pairs of distance regular graphs with the same parameters were chosen."
+    },
+    {
+      "bid": "b202",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "Extension graphs. This category consists of 100 pairs of graphs based on comparing\nresults between GNN extensions. The $S_3$, $S_4$, and $N_1$ algorithms were applied to\nall 1-WL-indistinguishable graphs with 10 nodes. This yielded 4,612\n$S_3$-indistinguishable graphs, 1,132 $N_1$-indistinguishable graphs, and 136\n$S_4$-indistinguishable graphs. From these sets, 60 pairs of $S_3$-indistinguishable\ngraphs, 20 pairs of $N_1$-indistinguishable graphs, and 10 pairs of\n$S_4$-indistinguishable graphs were randomly selected. Care was taken to ensure that no\ngraphs were repeated. Additionally, 10 pairs of graphs were added using a virtual node\nstrategy, including 5 pairs obtained by adding a virtual node to a 10-node regular graph\nand 5 pairs based on $C_{2l}$ and $C_{l,l}$ as described in Papp & Wattenhofer (2022)."
+    },
+    {
+      "bid": "b203",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "CFI graphs. This category consists of 100 pairs of graphs generated based on the CFI\nmethods proposed by Cai et al. (1989). All CFI graphs with backbones ranging from 3 to\n7-node graphs were generated. From this set, 60 pairs of 1-WL-indistinguishable graphs,\n20 pairs of 3-WL-indistinguishable graphs, and 20 pairs of 4-WL-indistinguishable graphs\nwere randomly selected."
+    },
+    {
+      "bid": "b204",
+      "kind": "text",
+      "section": "P Graph Generation",
+      "page": 22,
+      "text": "These different categories of graphs provide a diverse range of graph structures and\nproperties for evaluating the expressiveness of GNN models."
+    }
+  ]
+}

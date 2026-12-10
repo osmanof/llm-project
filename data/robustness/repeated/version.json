@@ -1,0 +1,37 @@
+{
+  "sha256": {
+    "src/agent.py": "87c64106b3d878ff1edeb3bd2ccd992fe6f5131e90320e814e2e4a503084f7d2",
+    "src/baseline.py": "73ef62a0a9e2934c6ad15866366a6f6870fc5b4e9dfa8a6615d39962d6ad8b4f",
+    "run.py": "2654c89dfab19027d15aa990623ca0e44534b0cbf880c2374bcc82a7a6303e6b"
+  },
+  "provider": "Relace",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "estimated_usd": 0.34,
+  "budget_usd": 1,
+  "reserve_per_call_usd": 0.05,
+  "settings": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "max_tokens": 16384,
+    "temperature": 0,
+    "hybrid": true,
+    "analyze_claim": true,
+    "self_check": true,
+    "max_search_rounds": 2,
+    "top_blocks": 20,
+    "max_evidence_bytes": 60000,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "bm25_variant": "BM25Plus",
+    "rrf_k": 60,
+    "max_input_bytes": 100000
+  },
+  "data_sha256": {
+    "data/robustness/repeated/inputs.jsonl": "408f31bdd996b1ff30273e975d122031d30d8440d19944c0a5a250d75111af04",
+    "data/robustness/manifest.jsonl": "741fd322a0c93ce742273fc9b35c8f812ba43bfdd206a4b04f3ba2261dd91983",
+    "data/papers/40.json": "132b55bcd43223892faa17f742ed0206b53204f9cfad083fb295619c8720ed58",
+    "data/papers/43.json": "27876b5352fcd11f3bffa3214a9efea97fa84f3981e9ab6cbe6ce751d986e0e0",
+    "data/papers/5.json": "4b1deebdd2f14813c94d99311940df2f6d0d76c8472f6b20692a66478455bf6a",
+    "data/robustness/papers/40.json": "2fccab5a027164361a4526f9b9ad5417b7893f9f3429641d9850dd05bf8d0b15",
+    "data/robustness/papers/43.json": "84cd059e5273fde0162f5e8d7b2566873b648aecfe4c62ce6cd4bf1a38bc3cad",
+    "data/robustness/papers/5.json": "26b9e8760e653c22b160cfd81aa2b4044393611f719e895925bb439a0b33bb3b"
+  }
+}
