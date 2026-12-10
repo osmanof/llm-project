@@ -1,0 +1,16 @@
+{"source_instance_id": "5_01", "variant_instance_id": "5_01_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "5_01", "variant_instance_id": "5_01_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "5_03", "variant_instance_id": "5_03_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "5_03", "variant_instance_id": "5_03_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "5_04", "variant_instance_id": "5_04_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "5_04", "variant_instance_id": "5_04_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "43_02", "variant_instance_id": "43_02_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "43_02", "variant_instance_id": "43_02_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "43_04", "variant_instance_id": "43_04_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "43_04", "variant_instance_id": "43_04_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "40_02", "variant_instance_id": "40_02_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "40_02", "variant_instance_id": "40_02_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "40_04", "variant_instance_id": "40_04_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "40_04", "variant_instance_id": "40_04_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
+{"source_instance_id": "40_05", "variant_instance_id": "40_05_rephrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "said"}
+{"source_instance_id": "40_05", "variant_instance_id": "40_05_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "osman"}
